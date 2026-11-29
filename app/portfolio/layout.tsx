@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Analytics from "../../components/Analytics";
+
 // فایل: app/portfolio/layout.tsx
 // صفحه‌ی portfolio از نوع "use client" است و نمی‌تواند metadata بدهد؛ این layout سروری آن را می‌دهد.
 export const metadata: Metadata = {
@@ -18,5 +18,5 @@ export const metadata: Metadata = {
 
 export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
-  <Analytics />
+
 }

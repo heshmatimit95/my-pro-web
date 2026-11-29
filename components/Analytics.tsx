@@ -5,7 +5,7 @@
 import { useEffect } from "react";
 
 const YM_ID = process.env.NEXT_PUBLIC_YM_ID;
-const OPT_OUT_KEY = "lidera_no_track";
+const OPT_OUT_KEY = "myproweb_no_track";
 
 export default function Analytics() {
   useEffect(() => {

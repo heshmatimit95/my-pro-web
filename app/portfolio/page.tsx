@@ -373,7 +373,7 @@ export default function Portfolio() {
       <section className="py-25 bg-[#0b2447] text-center overflow-hidden">
         {/* تیتر پروژه‌های سودآور با رنگ سفید و نارنجی */}
 <motion.h1
-  className="text-3xl md:text-3xl font-black mb-8 select-none"
+  className="text-3xl md:text-3xl font-black select-none"
   initial={{ opacity: 0, scale: 0.5 }}
   whileInView={{ opacity: 1, scale: 1 }}
   viewport={{ once: true }}
