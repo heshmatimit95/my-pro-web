@@ -396,10 +396,7 @@ export default function Portfolio() {
 
       {/* بخش کارت‌های انیمیشنی */}
       <section id="projects" className="max-w-6xl mx-auto py-10 px-6">
-        <h2 className="text-3xl md:text-4xl font-black text-center mb-16 text-blue-950">
-          پروژه‌های من
-        </h2>
-
+       
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {projects.map((pro) => (
             <motion.div 
