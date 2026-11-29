@@ -403,7 +403,7 @@ export default function Portfolio() {
             className="relative p-12 bg-white/5 border border-white/10 rounded-[3rem] backdrop-blur-lg shadow-2xl"
           >
             <div className="space-y-4">
-              <h3 className="text-2xl text-white font-bold">اتوماسیون جامع رستوران</h3>
+              <h3 className="text-2xl text-white font-bold">اتوماسیون فرایندهای کسب و کار</h3>
               <p className="text-slate-300 text-lg leading-relaxed">
                 ما با ترکیب هوش مصنوعی، خطاهای محاسباتی شما را به صفر می‌رسانیم. 
                 سیستمی که در هر ثانیه، سودِ واقعی شما را محاسبه می‌کند.
