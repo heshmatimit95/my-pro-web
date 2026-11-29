@@ -372,7 +372,7 @@ export default function Portfolio() {
       )}
 
       {/* این بخشِ آبی‌رنگِ صفحه است */}
-      <section className="py-10 bg-[#0b2447] text-center overflow-hidden">
+      <section className="py-16 bg-[#0b2447] text-center overflow-hidden">
         {/* تیتر پروژه‌های سودآور با رنگ سفید و نارنجی */}
         <motion.h1 
           className="text-3xl md:text-3xl font-black mb-8 select-none"
