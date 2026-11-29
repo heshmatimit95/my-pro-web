@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-
+import Analytics from "../components/Analytics";
 // تعریف متادیتا
 export const metadata: Metadata = {
   metadataBase: new URL("https://myproweb.ir"),
@@ -59,6 +59,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema).replace(/</g, "\\u003c") }}
         />
         {children}
+        <Analytics />
       </body>
     </html>
   );
