@@ -369,13 +369,14 @@ export default function Portfolio() {
         </div>
       )}
 
-      {/* این بخشِ آبی‌رنگِ صفحه است */}
-      <section className="py-18 bg-[#0b2447] text-center overflow-hidden">
-        {/* تیتر پروژه‌های سودآور با رنگ سفید و نارنجی */}
-
+{/* این بخش آبی‌رنگ صفحه است */}
+<section className="py-16 md:py-20 px-4 bg-[#0b2447] flex items-center justify-center text-center overflow-hidden">
+  {/* تیتر پروژه‌های سودآور با رنگ سفید و نارنجی */}
+  <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-relaxed">
     <span className="text-white">نمونه‌کارهای </span>
     <span className="text-amber-500">طراحی سایت و داشبورد هوشمند اکسل</span>
-      </section>
+  </h1>
+</section>
 
       {/* بخش کارت‌های انیمیشنی */}
       <section id="projects" className="max-w-6xl mx-auto py-10 px-6">
