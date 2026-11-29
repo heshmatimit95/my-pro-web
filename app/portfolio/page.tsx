@@ -372,7 +372,7 @@ export default function Portfolio() {
       )}
 
       {/* این بخشِ آبی‌رنگِ صفحه است */}
-      <section className="py-25 bg-[#0b2447] text-center overflow-hidden">
+      <section className="py-10 bg-[#0b2447] text-center overflow-hidden">
         {/* تیتر پروژه‌های سودآور با رنگ سفید و نارنجی */}
         <motion.h1 
           className="text-3xl md:text-3xl font-black mb-8 select-none"
@@ -392,47 +392,6 @@ export default function Portfolio() {
           <span className="text-white">نمونه‌کارهای </span>
           <span className="text-amber-500">طراحی سایت و داشبورد هوشمند اکسل</span>
         </motion.h1>
-
-        {/* باکس متحرک که به صورت خودکار خودش را نشان می‌دهد */}
-        <div className="max-w-3xl mx-auto px-3">
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            whileHover={{ scale: 1.02 }}
-            transition={{ type: "spring", stiffness: 100, damping: 15 }}
-            className="relative p-12 bg-white/5 border border-white/10 rounded-[3rem] backdrop-blur-lg shadow-2xl"
-          >
-            <div className="space-y-4">
-              <h3 className="text-2xl text-white font-bold">اتوماسیون فرایندهای کسب و کار</h3>
-              <p className="text-slate-300 text-lg leading-relaxed">
-                ما با ترکیب هوش مصنوعی، خطاهای محاسباتی شما را به صفر می‌رسانیم. 
-                سیستمی که در هر ثانیه، سودِ واقعی شما را محاسبه می‌کند.
-              </p>
-              
-              {/* خط جداکننده نوری */}
-              <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-amber-500 to-transparent my-6"></div>
-              
-              <div className="text-amber-400 font-black text-2xl animate-pulse">
-                افزایش ۳۰ درصدی بهره‌وری در ۳ ماه!
-              </div>
-
-              <div className="flex justify-center items-center my-4">
-                <div className="animate-bounce text-amber-500">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                  </svg>
-                </div>
-              </div>
-              
-              <button 
-                onClick={() => setIsTimeModalOpen(true)}
-                className="bg-amber-500 text-white px-3 py-2.5 rounded-full font-black hover:bg-blue-950 transition-all shadow-lg"
-              >
-                ماشین‌حسابِ زمان از دست رفته
-              </button>
-            </div>
-          </motion.div>
-        </div>
       </section>
 
       {/* بخش کارت‌های انیمیشنی */}
