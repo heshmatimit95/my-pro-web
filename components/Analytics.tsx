@@ -3,8 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, prefer-rest-params */
 
 import { useEffect } from "react";
-
-const YM_ID = process.env.NEXT_PUBLIC_YM_ID;
+const YM_ID = process.env.NEXT_PUBLIC_YM_ID || "114761173";
 const OPT_OUT_KEY = "myproweb_no_track";
 
 export default function Analytics() {
