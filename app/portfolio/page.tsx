@@ -374,24 +374,22 @@ export default function Portfolio() {
       {/* این بخشِ آبی‌رنگِ صفحه است */}
       <section className="py-16 bg-[#0b2447] text-center overflow-hidden">
         {/* تیتر پروژه‌های سودآور با رنگ سفید و نارنجی */}
-        <motion.h1 
-          className="text-3xl md:text-3xl font-black mb-8 select-none"
-          initial={{ opacity: 0, scale: 0.5 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          animate={{ y: [0, -15, 0] }}
-          transition={{
-            default: { type: "spring", stiffness: 300, damping: 10 },
-            y: {
-              duration: 7,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 1
-            }
-          }}
-        >
-          <span className="text-white">نمونه‌کارهای </span>
-          <span className="text-amber-500">طراحی سایت و داشبورد هوشمند اکسل</span>
-        </motion.h1>
+<motion.h1
+  className="text-3xl md:text-3xl font-black mb-8 select-none"
+  initial={{ opacity: 0, scale: 0.5 }}
+  whileInView={{ opacity: 1, scale: 1 }}
+  viewport={{ once: true }}
+  transition={{ type: "spring", stiffness: 300, damping: 10 }}
+>
+  <motion.span
+    className="inline-block"
+    animate={{ y: [0, -15, 0] }}
+    transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+  >
+    <span className="text-white">نمونه‌کارهای </span>
+    <span className="text-amber-500">طراحی سایت و داشبورد هوشمند اکسل</span>
+  </motion.span>
+</motion.h1>
       </section>
 
       {/* بخش کارت‌های انیمیشنی */}
