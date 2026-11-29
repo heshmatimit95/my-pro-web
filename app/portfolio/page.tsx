@@ -112,8 +112,8 @@ const getVideoContentUrl = (videoPath: string) => {
 const projects = [
 { 
     id: 1, 
-    title: "پلتفرم جامع مدیریت تور و لیدری (لیدرا)", 
-    desc: "مدیریت هوشمند تورها، پکیج‌ها، ثبت‌نام مسافران و امور مالی", 
+    title: "اپلیکیشن ثبت نام و مدیریت تور (مخصوص تورلیدرها) ", 
+    desc: "مدیریت هوشمند تورها، ثبت‌ نام مسافران و امور مالی", 
     video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795474610/lidera.mp4", 
     liveLink: "https://lidera.ir", 
     liveLinkLabel: "مشاهده سایت زنده لیدرا",
