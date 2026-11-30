@@ -115,7 +115,7 @@ const projects = [
     title: "اپلیکیشن ثبت نام و مدیریت تور (مخصوص تورلیدرها) ", 
     desc: "مدیریت هوشمند تورها، ثبت‌ نام مسافران و امور مالی", 
     video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795474610/lidera.mp4", 
-    liveLink: "https://lidera.ir", 
+    liveLink: "https://lidera-demo.ir", 
     liveLinkLabel: "مشاهده سایت زنده لیدرا",
     fullDetail: `پراکندگی اطلاعات تورها، پیگیری دستی ثبت‌نام‌ها و حساب‌وکتاب‌های زمان‌بر، چالش اصلی لیدرها و برگزارکنندگان تور است. لیدرا یک پلتفرم چندمستأجره و هوشمند است که تمام فرآیندهای اجرای تور را در یک محیط یکپارچه گرد هم می‌آورد.
 
@@ -372,7 +372,7 @@ export default function Portfolio() {
 {/* این بخش آبی‌رنگ صفحه است */}
 <section className="py-16 md:py-20 px-4 bg-[#0b2447] flex items-center justify-center text-center overflow-hidden">
   {/* تیتر پروژه‌های سودآور با رنگ سفید و نارنجی */}
-  <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-relaxed">
+  <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold gap-8 leading-relaxed">
     <span className="text-white">نمونه‌کارهای </span>
     <span className="text-amber-500">طراحی سایت و داشبورد هوشمند اکسل</span>
   </h1>
