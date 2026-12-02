@@ -4,8 +4,8 @@ import Analytics from "../components/Analytics";
 // تعریف متادیتا
 export const metadata: Metadata = {
   metadataBase: new URL("https://myproweb.ir"),
-  title: "هوشمندسازی کسب‌وکار | طراحی سایت وردپرس و وب اپلیکیشن | MyProWeb",
-  description: "راهکارهای هوشمندسازی کسب‌وکار، طراحی وب‌سایت وردپرسی فروشگاهی و توسعه سایت‌های اختصاصی. Business Automation, WordPress Development, and Custom Web Solutions.",
+title: "خودکارسازی کارهای تکراری | داشبورد اکسل و وب‌اپلیکیشن هوشمند | MyProWeb",
+description: "کارهای تکراری کسب‌وکار خود را خودکار کنید: تبدیل داده‌های اکسل به داشبورد مدیریتی، وب‌اپلیکیشن و سایت اختصاصی. مشاوره و محاسبه‌ی رایگان زمان قابل آزادسازی.",
   keywords: [
     "هوشمندسازی کسب‌وکار",
     "طراحی نرم افزار هوشمند با اکسل",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "طراحی سایت وردپرس فروشگاهی",
     "طراحی سایت فروشگاهی با وردپرس",
     "طراحی وب سایت اختصاصی",
-    "وب اپلیکیشن ",
+    "وب اپلیکیشن",
     "Business Automation",
     "WordPress E-commerce Development",
     "Custom Web Design",
@@ -23,12 +23,30 @@ export const metadata: Metadata = {
     "MyProWeb",
     "PWA"
   ],
-  // نکته: canonical عمومی (برای همه صفحات) حذف شد؛ هر صفحه canonical خودش را در متادیتای خودش دارد.
+  // نکته: canonical و og:url عمومی عمداً اینجا نیست؛ هر صفحه مال خودش را در متادیتای خودش دارد.
   openGraph: {
-    title: "طراحی سایت وردپرس و وب اپلیکیشن و هوشمندسازی | MyProWeb",
-    description: "ارائه خدمات طراحی سایت وردپرسی و وب‌سایت‌های اختصاصی همراه با اتوماسیون هوشمند کسب‌وکار.",
-    type: "website"
-  }
+title: "خودکارسازی کارهای تکراری | داشبورد اکسل و وب‌اپلیکیشن هوشمند | MyProWeb",
+    description: "کارهای تکراری کسب‌وکار خود را خودکار کنید: تبدیل داده‌های اکسل به داشبورد مدیریتی، وب‌اپلیکیشن و سایت اختصاصی. مشاوره و محاسبه‌ی رایگان زمان قابل آزادسازی.",
+    type: "website",
+    siteName: "MyProWeb",
+    locale: "fa_IR",
+    images: [
+      {
+        url: "https://res.cloudinary.com/ljt42uzz/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1795451401/asil1.png",
+        width: 1200,
+        height: 630,
+        alt: "نمونه‌کار MyProWeb: سیستم مدیریت سفارش رستوران",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+title: "خودکارسازی کارهای تکراری | داشبورد اکسل و وب‌اپلیکیشن هوشمند | MyProWeb",
+  description: "کارهای تکراری کسب‌وکار خود را خودکار کنید: تبدیل داده‌های اکسل به داشبورد مدیریتی، وب‌اپلیکیشن و سایت اختصاصی. مشاوره و محاسبه‌ی رایگان زمان قابل آزادسازی.",
+    images: [
+      "https://res.cloudinary.com/ljt42uzz/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1795451401/asil1.png",
+    ],
+  },
 };
 // داده‌ی ساختاریافته‌ی کسب‌وکار (برای همه صفحات)
 const orgSchema = {

@@ -9,7 +9,9 @@ import { SiTelegram } from "react-icons/si";
 import { FaLinkedin } from 'react-icons/fa';
 import Footer from "../../components/Footer";
 import Counter from "../../components/Counter";
-import { projects as externalProjects } from './projectsData'; // ایمپورت کردن داده‌ها
+import TimeCalculatorModal from "@/components/TimeCalculatorModal";
+import { projects } from './projectscontent';
+import { videoPoster, getVideoContentUrl } from '@/lib/media';
 
 // مودال استعلام قیمت فقط هنگام باز شدن بارگذاری می‌شود (صفحه سبک‌تر بالا می‌آید)
 const ProjectEstimator = dynamic(() => import('@/components/ProjectEstimator'), { ssr: false });
@@ -27,16 +29,8 @@ const optVideo = (url: string, t: string = "w_480") =>
     ? url.replace("/video/upload/f_auto,q_auto/", `/video/upload/f_auto,q_auto:eco,${t}/`)
     : url;
 
-// پوستر ویدیو: فریم اول همان ویدیو، ساخته‌شده توسط خود Cloudinary
-const videoPoster = (url: string) =>
-  url.includes("/video/upload/")
-    ? url
-        .replace(/\/video\/upload\/[^/]*\//, "/video/upload/so_0,q_auto,w_480/")
-        .replace(/\.(mp4|mov|webm)$/i, ".jpg")
-    : "";
-
 // ویدیو فقط وقتی نزدیک صفحه‌ی نمایش شد دانلود و پخش می‌شود و بیرون از دید متوقف می‌شود
-function LazyVideo({ src, poster, className }: { src: string; poster?: string; className?: string }) {
+function LazyVideo({ src, poster, className, label }: { src: string; poster?: string; className?: string; label?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(false);
 
@@ -63,6 +57,7 @@ function LazyVideo({ src, poster, className }: { src: string; poster?: string; c
       ref={ref}
       src={active ? src : undefined}
       poster={poster}
+      aria-label={label}
       autoPlay
       muted
       loop
@@ -73,177 +68,11 @@ function LazyVideo({ src, poster, className }: { src: string; poster?: string; c
   );
 }
 
-const cloudinaryThumbnails: Record<string, string> = {
-  "lidera.mp4": "https://res.cloudinary.com/<cloud-name>/image/upload/f_auto,q_auto/LINK_1",
-"shaho3.mp4": "https://res.cloudinary.com/<cloud-name>/image/upload/f_auto,q_auto/LINK_2",
-  "asil.mp4": "https://res.cloudinary.com/<cloud-name>/image/upload/f_auto,q_auto/LINK_3",
-   "gold-3.mp4": "https://res.cloudinary.com/<cloud-name>/image/upload/f_auto,q_auto/LINK_4",
-  "SHIS.mp4": "https://res.cloudinary.com/<cloud-name>/image/upload/f_auto,q_auto/LINK_5",
-  "BPMRS.mp4": "https://res.cloudinary.com/<cloud-name>/image/upload/f_auto,q_auto/LINK_6",
-  "AMAR.mp4": "https://res.cloudinary.com/<cloud-name>/image/upload/f_auto,q_auto/LINK_7",
-  "pharma-sales.mp4": "https://res.cloudinary.com/<cloud-name>/image/upload/f_auto,q_auto/LINK_8",
-  "sales-performance.mp4": "https://res.cloudinary.com/<cloud-name>/image/upload/f_auto,q_auto/LINK_9",
-};
-
+// پوستر ویدیو: فریم اول همان ویدیو که Cloudinary می‌سازد
 const getThumbnailUrl = (videoPath: string) => {
   if (!videoPath || videoPath === "coming-soon") return "";
-  // اولویت با فریم اولِ همان ویدیو که Cloudinary می‌سازد (سبک و بدون نیاز به لینک دستی)
-  const auto = videoPoster(videoPath);
-  if (auto) return auto;
-  if (cloudinaryThumbnails[videoPath] && !cloudinaryThumbnails[videoPath].includes("<cloud-name>")) {
-    return cloudinaryThumbnails[videoPath];
-  }
-  const cleanUrl = videoPath.split("?")[0];
-  const fileName = cleanUrl.split("/").pop()?.replace(/^\/+/, "") || "";
-  if (cloudinaryThumbnails[fileName] && !cloudinaryThumbnails[fileName].includes("<cloud-name>")) {
-    return cloudinaryThumbnails[fileName];
-  }
-  return `https://myproweb.ir/thumbnails/${fileName.replace(/\.mp4$/i, ".jpg")}`;
+  return videoPoster(videoPath);
 };
-
-const getVideoContentUrl = (videoPath: string) => {
-  if (!videoPath) return "";
-  if (/^https?:\/\//i.test(videoPath)) {
-    return videoPath;
-  }
-  return `https://myproweb.ir/${videoPath.replace(/^\/+/, "")}`;
-};
-
-const projects = [
-{ 
-    id: 1, 
-    title: "اپلیکیشن ثبت نام و مدیریت تور (مخصوص تورلیدرها) ", 
-    desc: "مدیریت هوشمند تورها، ثبت‌ نام مسافران و امور مالی", 
-    video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795474610/lidera.mp4", 
-    liveLink: "https://lidera-demo.ir", 
-    liveLinkLabel: "مشاهده سایت زنده لیدرا",
-    fullDetail: `پراکندگی اطلاعات تورها، پیگیری دستی ثبت‌نام‌ها و حساب‌وکتاب‌های زمان‌بر، چالش اصلی لیدرها و برگزارکنندگان تور است. لیدرا یک پلتفرم چندمستأجره و هوشمند است که تمام فرآیندهای اجرای تور را در یک محیط یکپارچه گرد هم می‌آورد.
-
-قابلیت‌های کلیدی پلتفرم:
-🔹 دستیار هوشمند ساخت برنامه سفر: تولید و اصلاح سریع برنامه سفر، پکیج‌ها و کپشن معرفی تور با هوش مصنوعی، همراه با بخش «از من بپرس».
-🔹 پاسخ‌گویی هوشمند و فرم مسافر: پاسخ‌گویی خودکار به سؤالات مسافر درباره قیمت، هتل، خدمات و ثبت‌نام بر اساس اطلاعات همان تور.
-🔹 مدیریت مالی و تحلیل سودآوری: پیگیری مبلغ وصول‌شده، بیعانه و معوق، ثبت هزینه‌ها و محاسبه سود پیش‌بینی‌شده و نقطه سربه‌سر هر تور.
-
-این پلتفرم با نظم‌دهی به عملیات و کاهش پیگیری‌های تکراری، سرعت اجرا و دقت مدیریت هر تور را به شکل چشمگیری افزایش می‌دهد.`, 
-    color: "from-emerald-500 to-teal-700"
-  },
-
-  { 
-    id: 2, 
-    title: "پلتفرم گردشگری شاهو تور", 
-    desc: "رزرو آنلاین تورهای داخلی، طبیعت‌گردی و اقامتگاه", 
-    video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795292021/shaho3.mp4",
-    liveLink: "https://shahotour.ir",
-    fullDetail: `در صنعت گردشگری، ارائه اطلاعات شفاف و فرآیند رزرو سریع، کلید تبدیل بازدیدکننده به مشتری است. وب‌سایت شاهو یک پلتفرم پویا برای معرفی، مدیریت و فروش پکیج‌های تور داخلی و خارجی است.
-
-قابلیت‌های کلیدی سیستم:
-🔹   دموی اولیه مدیریت داینامیک تورها: امکان تعریف پکیج‌های مسافرتی، زمان‌بندی حرکت، ظرفیت هتل‌ها و نرخ‌گذاری هوشمند بر اساس فصول.
-🔹 درگاه پرداخت و ررزواسیون آنلاین: فرآیند کاملاً خودکار ثبت‌نام مسافران، تایید مدارک و صدور آنی بلیط و واچر هتل.
-🔹 پنل کاربری تخصصی: فضای اختصاصی برای مسافران جهت پیگیری سوابق سفرها، تراکنش‌های مالی و دریافت اطلاعیه‌های سفر.
-
-این پروژه یک راهکار فول‌استک برای آژانس‌های مسافرتی است که زنجیره فروش سنتی را به یک موتور درآمدزایی آنلاین تبدیل می‌کند.`, 
-    color: "from-green-500 to-emerald-700",
-  },
-
-  { 
-    id: 3, 
-    title: "سیستم هوشمند مدیریت رستوران (اصیل)", 
-    desc: "اتوماسیون کامل سفارشات آنلاین، سالن و آشپزخانه", 
-    video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795292187/asil.mp4", 
-    fullDetail: `مدیریت هم‌زمان و مانیتورینگ دقیق فرآیندها، چالش اصلی رستوران‌های بزرگ و زنجیره‌ای است. این سیستم یک پلتفرم اتوماسیون جامع است که تمام بخش‌های عملیاتی را یکپارچه می‌کند.
-
-قابلیت‌های کلیدی سیستم:
-🔹 پایش آنی سفارشات: تفکیک و هدایت هوشمند سفارش‌های آنلاین، بیرون‌بر و حضوری به تفکیک میزها.
-🔹 مدیریت زنجیره آشپزخانه: ارسال آنی جزییات سفارش به مانیتورهای آشپزخانه و بخش بسته‌بندی جهت افزایش سرعت سرویس‌دهی.
-🔹 گزارش‌گیری مالی و لحظه‌ای: داشبورد تحلیل فروش روزانه، سودآوری اقلام منو و صدور خودکار فاکتورهای آنلاین.
-
-این سیستم با حذف خطاهای انسانی در ثبت سفارش، تجربه مشتری و بهره‌وری نیروی کار را به حداکثر می‌رساند.`, 
-    color: "from-blue-500 to-blue-700"
-  },
-
-  { 
-    id: 4, 
-    title: "داشبورد هوشمند ارزی و مالی اکسل", 
-    desc: "تحلیل خودکار بازار دلار و طلا به ۴ زبان", 
-    video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795292133/gold-3.mp4", 
-    fullDetail: `داشبورد مدیریتی در اکسل با قابلیت وب‌اسکرپینگ و دریافت لحظه‌ای نرخ دلار و طلا. این پروژه مجهز به موتور تحلیل هوشمند (باکس بنفش تایپ متحرک)، آرشیو خودکار سوابق قیمت و معماری منحصربه‌فرد مولتی‌لنگوئیج است که کل محیط داشبورد، چیدمان فیزیکی باکس‌ها (Mirroring) و نمودارها را به صورت آنی بین ۴ زبان فارسی، انگلیسی، فرانسه و آلمانی سوئیچ می‌کند.`, 
-    color: "from-amber-400 to-orange-600" 
-  },
-  {
-    id: 5, 
-    title: "سیستم مدیریت دارایی (SHIS)", 
-    desc: "مدیریت هوشمند دارایی‌های IT و تجهیزات سازمانی", 
-    video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795291297/SHIS.mp4", 
-    fullDetail: `در سازمان‌های بزرگ، ردیابی دقیق تجهیزات سخت‌افزاری و نرم‌افزاری پرسنل همواره یک چالش جدی است. سیستم SHIS راهکاری جامع و متمرکز برای مدیریت هوشمند این دارایی‌هاست؛ فراتر از یک لیست سنتی و ساده.
-
-قابلیت‌های کلیدی سیستم:
-🔹 بازیابی آنی اطلاعات: استخراج کامل مشخصات فنی سخت‌افزار (CPU، RAM، Storage و تجهیزات جانبی) تنها با جستجوی کد ملی یا نام پرسنل.
-🔹 پایگاه داده متمرکز: تجمیع داده‌های پراکنده شبکه و سازمان در یک بانک اطلاعاتی ساختاریافته، امن و بهینه.
-🔹 رابط کاربری (UI) پیشرفته: طراحی محیطی کاربرپسند و پویا که مدیریت و تحلیل داده‌های سنگین را برای واحد IT و پشتیبانی ساده می‌کند.
-
-این پروژه اثبات می‌کند که چگونه می‌توان با معماری هوشمندانه پایگاه داده، نیاز سازمان به نرم‌افزارهای گران‌قیمت ERP را برطرف کرد.`, 
-    color: "from-blue-500 to-blue-700" 
-  },
-  { 
-    id: 6, 
-    title: "سیستم گزارش‌گیری  BPMRS", 
-    desc: "سیستم گزارش‌گیری مدیریت فرآیندها BPMRS", 
-    video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795292107/BPMRS.mp4", 
-    fullDetail: `مدیریت سازمان‌های بزرگ بدون داشتن دیدِ فرآیندی جامع غیرممکن است. پلتفرم BPMRS راهکاری یکپارچه برای مانیتورینگ و ارزیابی دقیق فرآیندها و زیرفرآیندهای سازمانی است که کنترل کاملی از مدل‌سازی تا اجرای عملیاتی به مدیران می‌دهد.
-
-ویژگی‌های شاخص این سیستم:
-🔹  قابلیت نمایش و رهگیری آنی گردش کار (Workflow) هر فرآیند تنها با یک کلیک.
-🔹 سنجش سطح بلوغ فرآیندی: ارزیابی و تحلیل هوشمند میزان پختگی و اثربخشی فرآیندها در بخش‌های مختلف سازمان.
-این ابزار با ترکیب خلاقانه منطق فرآیندی، اکسل را به یک موتور قدرتمند BPMS تبدیل کرده تا شکاف بین "طراحی فرآیند" و "اجرای عملیاتی" کاملاً پر شود.`, 
-    color: "from-indigo-500 to-purple-700" 
-  },
-  { 
-    id: 7, 
-    title: "پروژه MAP (تحلیل نظام پیشنهادات)", 
-    desc: "پاکسازی داده‌های انبوه و داشبورد مدیریتی نظام پیشنهادات", 
-    video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795290772/AMAR.mp4", 
-    fullDetail: `در سازمان‌های بزرگ، داده‌های خام معمولاً نامنظم، پراکنده و آشفته هستند. نرم‌افزار MAP راهکاری هوشمند و اختصاصی است که برای نظام پیشنهادات شرکت مخابرات طراحی کرده‌ام تا داده‌های کثیف را به تصمیمات استراتژیک مدیریتی تبدیل کند.
-
-قابلیت‌های کلیدی این سیستم:
-🔹 پاکسازی و آماده‌سازی داده‌ها (ETL): فرآیند خودکارسازی یکپارچه‌سازی داده‌های حجیم و نامنظم با استفاده از Power Query.
-🔹 مدل‌سازی پیشرفته و امتیازدهی: بهره‌گیری از پایگاه داده Power Pivot و فرمول‌نویسی داینامیک جهت ارزیابی و امتیازدهی هوشمند پیشنهادات.
-🔹 داشبورد مدیریتی پویا: بصری‌سازی پیشرفته شاخص‌های کلیدی عملکرد (KPIs) جهت تسهیل تصمیم‌گیری‌های کلان برای مدیران ارشد.
-
-این سیستم اثبات می‌کند که با معماری درست ابزارها، می‌توان از دلِ آشفتگیِ داده‌های سازمانی، گنجینه‌ای از مسیرهای موفقیت استخراج کرد.`, 
-    color: "from-amber-400 to-orange-600" 
-  },
-  { 
-    id: 8, 
-    title: "گزارش تحلیلی فروش و زنجیره تأمین شرکت پخش دارو", 
-    desc: "کنترل موجودی هوشمند و تحلیل زنجیره تأمین دارو", 
-    video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795291998/pharma-sales.mp4", 
-    fullDetail: `در صنایع حساس مانند پخش و توزیع دارو، مدیریت دقیق زنجیره تأمین و پیش‌بینی تقاضا اهمیت حیاتی دارد. این داشبورد تحلیلی ابزاری قدرتمند برای پایش لحظه‌ای فرآیندهای فروش و بهینه‌سازی انبارداری است.
-
-قابلیت‌های کلیدی این سیستم:
-🔹 کنترل هوشمند موجودی: مانیتورینگ آنلاین وضعیت انبارها جهت جلوگیری از رسوب کالا یا مواجهه با کسریِ اقلام دارویی استراتژیک.
-🔹 تحلیل رفتار بازار و فروش: شناسایی محصولات پرفروش، ارزیابی عملکرد مناطق جغرافیایی و پایش حاشیه سود کانال‌های توزیع.
-🔹 داشبورد مدیریتی پویا: نمایش شاخص‌های کلیدی زنجیره تأمین (KPIs) در قالبی کاملاً بصری جهت اتخاذ تصمیمات سریع و دقیق.
-
-این پروژه نشان می‌دهد که چگونه می‌توان با یکپارچه‌سازی داده‌های فروش، بهره‌وری عملیاتی را در سیستم‌های توزیع مویرگی به حداکثر رساند.`, 
-    color: "from-green-500 to-emerald-700" 
-  },
-  { 
-    id: 9, 
-    title: "داشبورد داینامیک مانیتورینگ عملکرد مراکز فروش (Sales Performance Dashboard)", 
-    desc: "پایش هوشمند عملکرد, تحلیل روندها و رتبه‌بندی خودکار مراکز", 
-    video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795292096/sales-performance.mp4", 
-    fullDetail: ` ارزیابی دقیق و سریع عملکرد دفاتر و مراکز فروش یک ضرورت است. این داشبورد تخصصی به جای گزارش‌های متنی و سنتی طولانی، وضعیت سلامت عملیاتی و بازدهی هر مرکز را در یک نگاه به تصویر می‌کشد.
-
-قابلیت‌های کلیدی این سیستم:
-🔹 پایش لحظه‌ای KPIها: مانیتورینگ  شاخص‌های کلیدی عملکرد و مقایسه آنی و هوشمند خروجی با اهداف (Targets) تعیین‌شده.
-🔹 تحلیل روند (Trend Analysis): بررسی صعودی یا نزولی بودن عملکرد مراکز در بازه‌های زمانی مختلف جهت پیش‌بینی‌های دقیق‌تر بازار.
-🔹 سیستم رتبه‌بندی خودکار: شناسایی هوشمند مراکز برتر و تفکیک نقاط نیازمند بهبود جهت تخصیص بهینه منابع و بودجه.
-
-این سیستم با حذف فرآیندهای تحلیل دستی، سرعت و دقت تصمیم‌گیری مدیران ارشد را در مدیریت شبکه و خدمات به شدت افزایش داده است.`, 
-    color: "from-green-500 to-emerald-700" 
-  },
-
-];
 
 const VideoSchemas = () => {
   const schemas = projects
@@ -255,8 +84,7 @@ const VideoSchemas = () => {
       "description": p.desc,
       "thumbnailUrl": [getThumbnailUrl(p.video)],
       "uploadDate": "2026-07-12T12:00:00+03:30",
-      "contentUrl": getVideoContentUrl(p.video),
-      "embedUrl": "https://myproweb.ir/"
+      "contentUrl": getVideoContentUrl(p.video)
     }));
 
   return (
@@ -265,7 +93,7 @@ const VideoSchemas = () => {
         <script
           key={index}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
         />
       ))}
     </>
@@ -276,7 +104,6 @@ export default function Portfolio() {
   // --- وضعیت‌های اصلی (States) ---
   const [isEstimatorOpen, setIsEstimatorOpen] = useState(false);
   const [isTimeModalOpen, setIsTimeModalOpen] = useState(false);
-  const [dailyHours, setDailyHours] = useState<number>(0);
   const [selectedProject, setSelectedProject] = useState<any>(null);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -324,7 +151,7 @@ export default function Portfolio() {
             <Link href="/" className="hover:text-amber-500 transition-colors">خانه</Link>
             <a href="#projects" className="hover:text-amber-500 transition-colors">پروژه‌ها</a>
             <a href="#consulat" className="hover:text-amber-500 transition-colors">مشاوره رایگان</a>
-            <a href="#result" className="hover:text-amber-500 transition-colors">نتایج ملموس</a>
+            <a href="#result" className="hover:text-amber-500 transition-colors">کارها در یک نگاه</a>
             <Link href="/terms" className="hover:text-amber-500 transition-colors">مسیر همکاری</Link>
             <Link href="/contact" className="hover:text-amber-500 transition-colors">تماس با ما</Link>
             
@@ -348,7 +175,7 @@ export default function Portfolio() {
             <Link href="/" onClick={closeMenu} className="hover:text-amber-500 transition-colors">خانه</Link>
             <a href="#projects" onClick={closeMenu} className="hover:text-amber-500 transition-colors">پروژه‌ها</a>
             <a href="#consulat" onClick={closeMenu} className="hover:text-amber-500 transition-colors">مشاوره رایگان</a>
-            <a href="#result" onClick={closeMenu} className="hover:text-amber-500 transition-colors">نتایج ملموس</a>
+            <a href="#result" onClick={closeMenu} className="hover:text-amber-500 transition-colors">کارها در یک نگاه</a>
             <Link href="/terms" onClick={closeMenu} className="hover:text-amber-500 transition-colors">مسیر همکاری</Link>
             <Link href="/contact" onClick={closeMenu} className="hover:text-amber-500 transition-colors">تماس با ما</Link>
             <button onClick={(e) => { closeMenu(e); setIsEstimatorOpen(true); }} className="bg-amber-500 text-white px-6 py-2.5 rounded-full font-black">استعلام قیمت</button>
@@ -369,18 +196,17 @@ export default function Portfolio() {
         </div>
       )}
 
-{/* این بخش آبی‌رنگ صفحه است */}
-<section className="py-16 md:py-20 px-4 bg-[#0b2447] flex items-center justify-center text-center overflow-hidden">
-  {/* تیتر پروژه‌های سودآور با رنگ سفید و نارنجی */}
-  <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold gap-8 leading-relaxed">
+{/* بخش آبی‌رنگ بالای صفحه: pt-20 برای این است که زیر هدر ثابت (fixed) نرود و تیتر دقیقاً وسط بخشِ قابل‌مشاهده بنشیند */}
+<section className="pt-20 min-h-[210px] md:min-h-[250px] px-4 bg-[#0b2447] flex items-center justify-center text-center overflow-hidden">
+  <h1 className="w-full text-center text-2xl sm:text-3xl md:text-4xl font-extrabold leading-relaxed">
     <span className="text-white">نمونه‌کارهای </span>
-    <span className="text-amber-500">طراحی سایت و داشبورد هوشمند اکسل</span>
+    <span className="text-amber-500">خودکارسازی، داشبورد اکسل و وب‌اپلیکیشن</span>
   </h1>
 </section>
 
       {/* بخش کارت‌های انیمیشنی */}
-      <section id="projects" className="max-w-6xl mx-auto py-10 px-6">
-       
+      <section id="projects" className="scroll-mt-24 max-w-6xl mx-auto py-10 px-6">
+        <h2 className="sr-only">نمونه‌کارهای ما</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {projects.map((pro) => (
             <motion.div 
@@ -403,13 +229,16 @@ export default function Portfolio() {
                     src={optVideo(pro.video)}
                     poster={getThumbnailUrl(pro.video)}
                     className="w-full h-full object-cover"
+                    label={pro.title}
                   />
                 ) : (
                   <div className="w-full h-full opacity-90 group-hover:opacity-100 transition-opacity"></div>
                 )}
               </div>
 
-              <h3 className="text-medium md:text-base font-bold text-blue-950 truncate">{pro.title}</h3>
+              <h3 title={pro.title} className="text-base font-bold text-blue-950 truncate">
+                <Link href={`/portfolio/${pro.slug}`} className="hover:text-amber-600 transition-colors">{pro.title}</Link>
+              </h3>
               <p className="text-sm md:text-sm text-slate-600 mt-2 mb-6 line-clamp-2">{pro.desc}</p>
 
               {/* بخش دکمه‌ها */}
@@ -429,7 +258,7 @@ export default function Portfolio() {
                     rel="noopener noreferrer"
                     className="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-950 text-white font-bold hover:opacity-90 transition-all text-center text-sm shadow-md"
                   >
-                    🚀 مشاهده دموی زنده
+                    مشاهده دموی زنده
                   </a>
                 )}
               </div>
@@ -451,22 +280,22 @@ export default function Portfolio() {
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-blue-950 rounded-full flex items-center justify-center text-white font-black">غ</div>
                 <div>
-                  <h4 className="font-bold text-blue-950">غفور پور عباس</h4>
-                  <p className="text-sm text-blue">مدیر رستوران‌ اصیل</p>
+                  <p className="font-bold text-blue-950">غفور پور عباس</p>
+                  <p className="text-sm text-slate-600">مدیر رستوران‌ اصیل</p>
                 </div>
               </div>
             </div>
 
             {/* کارت دوم */}
             <div className="bg-slate-50 p-8 rounded-3xl border-r-8 border-amber-500 shadow-xl">
-              <p className="text-lg text-blue leading-relaxed mb-6">
+              <p className="text-lg text-slate-700 leading-relaxed mb-6">
                 "پروژه نرم افزار BPMRS. پروژه جمع‌آوری کلیه فرایندها و یکپارچه سازی آن جهت بهره‌برداری و مانیتور فرآیندهای کاری بسیار موفق و کاربردی توسط ایشان انجام شد."
               </p>
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-blue-950 rounded-full flex items-center justify-center text-white font-black">ش</div>
                 <div>
-                  <h4 className="font-bold text-blue-950">مهندس شاهین حسین‌نژاد</h4>
-                  <p className="text-sm text-blue">مدیر تیم اداره بهبود فرایندها و روشهای  شرکت مخابرات ایران- منطقه تهران </p>
+                  <p className="font-bold text-blue-950">مهندس شاهین حسین‌نژاد</p>
+                  <p className="text-sm text-slate-600">مدیر تیم اداره بهبود فرایندها و روشهای  شرکت مخابرات ایران- منطقه تهران </p>
                 </div>
               </div>
             </div>
@@ -480,15 +309,15 @@ export default function Portfolio() {
 
         <div className="relative z-6 max-w-3xl mx-auto">
           <h2 className="text-2xl md:text-3xl gap-5 font-black mb-4 leading-tight">
-            وقتشه هزینه‌های اضافی رو حذف کنی و <span className="text-amber-500">سودت رو افزایش بدی!</span>
+            کارهای تکراری‌ات را <span className="text-amber-500">خودکار کن</span>
           </h2>
           <p className="text-slate-300 mb-8 text-lg md:text-xl">
-            من سیستم‌هایی می‌سازم که کار رو برای تو راحت‌تر و دقیق‌تر می‌کنه. بیا یه گپ ۱۵ دقیقه‌ای بزنیم؛ اگه راهکاری داشتم در خدمتت هستم.
+            کارهای تکراری‌ات را برایم توضیح بده؛ در یک گفتگوی کوتاه بررسی می‌کنیم کدام بخشش را می‌شود با اکسل یا وب‌اپلیکیشن خودکار کرد.
           </p>
 
           <a 
             href="https://wa.me/989194077618" 
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-5 bg-amber-500 text-blue-950 px-8 py-5 rounded-2xl font-black text-xl hover:scale-105 transition-all shadow-[0_0_40px_-10px_rgba(245,158,11,0.5)]"
           >
             <MessageCircle size={25} />
@@ -496,76 +325,24 @@ export default function Portfolio() {
           </a>
           
           <div className="mt-6 flex justify-center items-center gap-4 text-slate-400 font-medium">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-            <p className="text-sm italic">پاسخ‌گویی سریع در ساعات اداری</p>
+            <p className="text-sm">پاسخ‌گویی در ساعات اداری</p>
           </div>
         </div>
       </section>
 
       {/* بخش اعدادِ فارسیِ متحرک */}
-      <section id="result" className="py-34 bg-slate-70">
+      <section id="result" className="scroll-mt-20 py-34 bg-slate-50">
         <div className="max-w-6xl mx-auto px-8">
-          <h2 className="text-3xl font-black text-center mb-12 text-blue-950">نتایجِ ملموس برای کسب‌ وکار شما</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Counter from={0} to={15} title="کاهش هزینه‌های جاری" showPercent={true} />
-            <Counter from={0} to={40} title="صرفه‌جویی در زمان مدیریت" showPercent={true} />
-            <Counter from={0} to={100} title="دقت در گزارش‌گیری" showPercent={true} />
+          <h2 className="text-3xl font-black text-center mb-12 text-blue-950">کارها در یک نگاه</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
+            <Counter from={0} to={projects.length} title="پروژه‌ی نمونه‌کار در این صفحه" showPercent={false} />
+            <Counter from={0} to={projects.filter((p) => p.liveLink).length} title="دموی زنده‌ی قابل مشاهده" showPercent={false} />
           </div>
-          <p className="text-center text-blue-900 text-sm md:text-base mt-8 leading-relaxed">
-            - ارقام فوق بر اساس میانگین عملکرد سیستم‌های اتوماسیون پیاده‌سازی شده است.
-          </p>
         </div>
       </section>
 
-      {/* ماشین حساب زمان */}
-      {isTimeModalOpen && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-blue-950/80 backdrop-blur-md">
-          <div className="bg-white p-8 rounded-3xl max-w-md w-full shadow-2xl">
-            <h3 className="text-2xl font-black text-blue-950 mb-6 text-center">ماشین‌حسابِ رایگان وقت</h3>
-            
-            <label className="block text-sm font-bold text-amber-600 mb-2">روزانه چند ساعت کارِ تکراری داری؟ عدد در باکس زیر وارد کنید </label>
-            <input 
-              type="number" 
-              className="w-full p-4 border-2 border-blue-200 rounded-xl mb-6 text-xl font-bold text-center"
-              placeholder="مثلاً: 2"
-              onChange={(e) => setDailyHours(Number(e.target.value))}
-            />
-
-            {dailyHours > 0 && (
-              <div className="bg-blue-50 p-6 rounded-2xl border-2 border-blue-200 mt-4">
-                <p className="text-gray-700 text-sm text-center">شما ماهانه حدود:</p>
-                
-                <div className="text-4xl font-black text-blue-600 my-4 text-center">
-                  {(dailyHours * 30) + 24} ساعت
-                </div>
-                
-                <p className="text-blue-950 font-bold border-t border-blue-200 pt-2 text-center">
-                  از عمرتان را صرفِ کارهای کاغذی و دستی می‌کنید!
-                </p>
-                
-                <div className="mt-4 p-2 bg-white rounded-xl border border-blue-100 text-center">
-                  <p className="text-sm text-gray-600 font-bold">
-                    ضررِ مالیِ پنهان: 
-                    <span className="text-blue-700 mx-1">
-                      {((dailyHours * 30) + 24) * 200000} تومان
-                    </span>
-                  </p>
-                </div>
-                <p className="text-sm md:text-base text-black mt-4 leading-relaxed text-center font-medium">
-                  «هر ساعتی که صرفِ حساب‌وکتابِ دستی می‌کنید، یعنی فرصتِ جذبِ یک مشتریِ جدید را سوزانده‌اید.»
-                </p>
-              </div>
-            )}
-
-            <button 
-              onClick={() => setIsTimeModalOpen(false)}
-              className="w-full mt-6 bg-blue-950 text-white py-3 rounded-xl font-bold hover:bg-blue-800 transition-colors"
-            >
-              بستن و بازگشت
-            </button>
-          </div>
-        </div>
-      )}
+      {/* ماشین حساب زمان (کامپوننت مشترک) */}
+      <TimeCalculatorModal open={isTimeModalOpen} onClose={() => setIsTimeModalOpen(false)} />
 
       {/* دکمه شناور رفتن به بالا و پایین */}
       <div className="fixed bottom-8 right-8 z-50 flex flex-col gap-2" dir='right'>
@@ -592,7 +369,7 @@ export default function Portfolio() {
           {isOpen && (
             <div className="flex flex-col gap-4 animate-in slide-in-from-bottom-10 fade-in zoom-in duration-300">
               {/* واتس‌اپ */}
-              <a href="https://wa.me/989" target="_blank" className="group relative flex items-center justify-end">
+              <a href="https://wa.me/989194077618" target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-end">
                 <span className="absolute left-20 hidden group-hover:block bg-white text-black px-4 py-1 rounded-lg shadow-md text-sm whitespace-nowrap">ارتباط واتس‌اپ</span>
                 <div className="w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110">
                   <IoLogoWhatsapp size={30} color="white" />
@@ -600,7 +377,7 @@ export default function Portfolio() {
               </a>
 
               {/* تلگرام */}
-              <a href="https://telegram.me/@myproweb56" target="_blank" className="group relative flex items-center justify-end">
+              <a href="https://t.me/myproweb56" target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-end">
                 <span className="absolute left-20 hidden group-hover:block bg-white text-black px-4 py-1 rounded-lg shadow-md text-sm whitespace-nowrap">ارتباط تلگرام</span>
                 <div className="w-14 h-14 bg-[#3E99D8] rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110">
                   <SiTelegram size={30} color="white" />
@@ -608,7 +385,7 @@ export default function Portfolio() {
               </a>
 
               {/* روبیکا */}
-              <a href="https://rubika.ir/@gloriiia" target="_blank" className="group relative flex items-center justify-end">
+              <a href="https://rubika.ir/@gloriiia" target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-end">
                 <span className="absolute left-20 hidden group-hover:block bg-white text-black px-4 py-1 rounded-lg shadow-md text-sm whitespace-nowrap">ارتباط روبیکا</span>
                 <div className="w-14 h-14 !bg-[#A92078] rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110">
                   <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
@@ -618,7 +395,7 @@ export default function Portfolio() {
               </a>
               
               {/* لینکدین */}
-              <a href="https://www.linkedin.com/in/azam-heshmati-b6604b141" target="_blank" className="group relative flex items-center justify-end">
+              <a href="https://www.linkedin.com/in/azam-heshmati-b6604b141" target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-end">
                 <span className="absolute left-20 hidden group-hover:block bg-white text-black px-4 py-1 rounded-lg shadow-md text-sm whitespace-nowrap">ارتباط در لینکدین</span>
                 <div className="w-14 h-14 bg-[#0A66C2] rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110">
                   <FaLinkedin size={30} color="white" />
@@ -665,6 +442,9 @@ export default function Portfolio() {
                 {selectedProject.fullDetail}
               </p>
             </div>
+            <Link href={`/portfolio/${selectedProject.slug}`} className="mt-4 flex-shrink-0 text-center text-amber-600 font-bold hover:underline">
+              صفحه‌ی کامل این نمونه‌کار
+            </Link>
           </div>
         </div>
       )}
