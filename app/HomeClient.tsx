@@ -1,4 +1,4 @@
-"use client"; 
+"use client";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -19,7 +19,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import "yet-another-react-lightbox/styles.css";
 import TimeCalculatorModal from "../components/TimeCalculatorModal";
-import { WORK_DAYS_PER_MONTH, AUTOMATION_SHARE, DEFAULT_HOURLY_VALUE, formatNum } from "../lib/calc";
+import { WORK_DAYS_PER_MONTH, AUTOMATION_SHARE, DEFAULT_HOURLY_VALUE, formatNum } from "@/lib/calc";
 
 // لایت‌باکس سنگین است و فقط پس از آماده شدن صفحه بارگذاری می‌شود
 const Lightbox = dynamic(() => import("yet-another-react-lightbox"), { ssr: false });
@@ -85,13 +85,13 @@ function LazyVideo({ src, poster, className }: { src: string; poster?: string; c
 
 // سوالات متداول (هم برای نمایش در صفحه و هم برای داده‌ی ساختاریافته FAQPage)
 const FAQS = [
-  { q: "آیا وب‌سایت‌های شما امنیت کافی دارند؟", a: "بله. در طراحی و پیاده‌سازی وب‌سایت‌ها اصول امنیتی استاندارد (بر اساس توصیه‌های OWASP) را رعایت می‌کنیم؛ از جمله ارتباط رمزگذاری‌شده HTTPS با گواهی SSL معتبر، محافظت در برابر حملات رایج، اعتبارسنجی ورودی فرم‌ها و به‌روزرسانی منظم کتابخانه‌ها. این اقدامات ریسک را به‌طور جدی کاهش می‌دهد تا اطلاعات کسب‌وکار و مشتریان شما در سطح مناسبی محافظت شود." },
-  { q: "آیا وب‌ سایت ما می‌تواند به فایل‌های اکسل متصل شود؟",a:"تخصص ما در کنار طراحی وب، یکپارچه‌سازی سیستم‌های داده‌محور است. می‌توانم وب‌ سایت شما را به گونه‌ای طراحی کنم که داده‌های خروجیِ اکسل‌تان را به راحتی در پنل مدیریتی‌تان تحلیل و مشاهده کنید." 
+  { q: "آیا وب‌سایت‌های شما امنیت کافی دارند؟", a: "اصول امنیتی استاندارد (بر اساس توصیه‌های OWASP) را رعایت می‌کنم؛ از جمله HTTPS با گواهی SSL معتبر، اعتبارسنجی ورودی فرم‌ها، محدودسازی دسترسی‌ها و به‌روزرسانی کتابخانه‌ها. هیچ سیستمی ریسک صفر ندارد، ولی این اقدامات ریسک را به‌طور جدی کاهش می‌دهند." },
+  { q: "آیا وب‌ سایت ما می‌تواند به فایل‌های اکسل متصل شود؟",a:"در کنار طراحی وب، یکپارچه‌سازی سیستم‌های داده‌محور هم کار من است. می‌توانم وب‌ سایت شما را به گونه‌ای طراحی کنم که داده‌های خروجیِ اکسل‌تان را به راحتی در پنل مدیریتی‌تان تحلیل و مشاهده کنید." 
 },
-  { q: "آیا سیستم با نرم‌افزارهای موجود سازگار است؟", a: "بسته به نرم‌افزار شما، امکان اتصال یا تبادل داده (مثلاً از طریق فایل اکسل یا API) در جلسه‌ی مشاوره بررسی می‌شود. قبل از بررسی، قولِ اتصال به هر نرم‌افزاری را نمی‌دهیم." },
-  { q: "زمان تحویل پروژه هوشمندسازی اکسل چقدر است؟", a: "با توجه به تحلیل نیازهای شما، زمان‌بندی دقیق در جلسه مشاوره مشخص می‌شود اما به طور معمول پروژه‌ها بین ۷ تا ۱۵ روز کاری نهایی می‌شوند." },
-  { q: "آیا پس از تحویل، پشتیبانی فنی ارائه می‌دهید؟", a: "قطعا! تمامی پروژه‌ها دارای یک ماه پشتیبانی رایگان به همراه فیلم آموزشی و امکان تمدید قرارداد برای نگهداری و توسعه هستند." },
-  { q: "امنیت داده‌های حساس در اکسل چگونه تضمین می‌شود؟", a: "من از روش‌های محافظت از فایل و محدودسازی دسترسی در سطوح مختلف استفاده می‌کنم تا امنیت اطلاعات شما حفظ شود." }
+  { q: "آیا سیستم با نرم‌افزارهای موجود سازگار است؟", a: "بسته به نرم‌افزار شما، امکان اتصال یا تبادل داده (مثلاً از طریق فایل اکسل یا API) در جلسه‌ی مشاوره بررسی می‌شود. تا قبل از بررسی، قول اتصال به هر نرم‌افزاری را نمی‌دهم." },
+  { q: "زمان تحویل پروژه اکسل چقدر است؟", a: "با توجه به تحلیل نیازهای شما، زمان‌بندی دقیق در جلسه مشاوره و پیش از شروع کار، مکتوب مشخص می‌شود. پروژه‌های کوچک‌تر معمولاً در ۷ تا ۱۵ روز کاری تحویل می‌شوند و پروژه‌های بزرگ‌تر زمان بیشتری می‌خواهند." },
+  { q: "آیا پس از تحویل، پشتیبانی فنی ارائه می‌دهید؟", a: "بله. هر پروژه یک ماه پشتیبانی رایگان برای رفع خطا و پاسخ به سؤال‌ها دارد و همراه آموزش (فیلم یا جلسه) تحویل می‌شود. پس از آن می‌توانید قرارداد نگهداری و توسعه ببندید." },
+  { q: "امنیت داده‌های حساس در اکسل چگونه حفظ می‌شود؟", a: "من از روش‌های محافظت از فایل و محدودسازی دسترسی در سطوح مختلف استفاده می‌کنم و داده‌های شما را فقط برای انجام همین پروژه استفاده می‌کنم." }
 ];
 
 const faqSchema = {
@@ -130,7 +130,7 @@ const [indexShaho, setIndexShaho] = useState(0);
 
   const services = [
     { title: "توسعه وب‌سایت‌های داینامیک", desc: "طراحی پنل‌های مدیریت و سامانه‌های اختصاصی متناسب با کسب‌وکار شما.", icon: "🌐" },
-    { title: "هوشمندسازی فایل‌های اکسل", desc: "طراحی ماکروهای VBA و داشبوردهای مدیریتی خودکار.", icon: "📊" },
+    { title: "داشبورد و اتوماسیون اکسل", desc: "طراحی ماکروهای VBA و داشبوردهای مدیریتی خودکار.", icon: "📊" },
     { title: "سئو و بهینه‌سازی", desc: "بهینه‌سازی فنی سایت (سرعت، متادیتا، نقشه سایت) برای دیده‌شدن بهتر در جستجو.", icon: "🔎" }
   ];
 
@@ -195,10 +195,10 @@ const projects = [
   { 
     id: 1, 
     title: "پلتفرم جامع مدیریت تور و لیدری (لیدرا)", 
-    desc: "مدیریت هوشمند تورها، پکیج‌ها، ثبت‌نام مسافران و امور مالی", 
+    desc: "مدیریت تورها، پکیج‌ها، ثبت‌نام مسافران و امور مالی (نسخه‌ی نمایشی)", 
     href: "https://lidera.ir",
     video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795474610/lidera.mp4", 
-   fullDetail: `پراکندگی اطلاعات تورها، پیگیری دستی ثبت‌نام‌ها و حساب‌وکتاب‌های زمان‌بر، چالش اصلی لیدرها و برگزارکنندگان تور است. لیدرا یک پلتفرم چندمستأجره و هوشمند است که تمام فرآیندهای اجرای تور را در یک محیط یکپارچه گرد هم می‌آورد.
+   fullDetail: `پراکندگی اطلاعات تورها، پیگیری دستی ثبت‌نام‌ها و حساب‌وکتاب‌های زمان‌بر، چالش اصلی لیدرها و برگزارکنندگان تور است. لیدرا یک پلتفرم چندمستأجره برای مدیریت تور است که فرآیندهای اجرای تور را در یک محیط یکپارچه جمع می‌کند. نسخه‌ی نمایشی با داده‌ی نمونه ساخته شده و پرداخت آنلاین واقعی ندارد.
 `, 
     color: "from-amber-500 to-orange-600" 
   },
@@ -232,13 +232,13 @@ const projects = [
 
   <p className="mt-8  text-3xl md:text-2xl font-black tracking-tighter text-center">
 
- «کارهای تکراری رو خودکار کن، وقتت رو آزاد کن!»
+ کارهای دستی و تکراری‌ات را به سیستم تبدیل می‌کنم
 
   </p>
 
   <h1 className="mt-6 text-xl md:text-2xl text-blue-100 max-w-2xl text-center leading-relaxed px-4 font-normal">
 
-   خودکارسازی کارهای تکراری با اکسل و وب‌اپلیکیشن هوشمند
+   خودکارسازی کارهای تکراری | داشبورد اکسل و وب‌اپلیکیشن سفارشی
 
   </h1>
   {/* دکمه با فاصله استاندارد از متن */}
@@ -258,20 +258,20 @@ const projects = [
 
 <section className="py-25 px-8 bg-slate-50">
   <h2 className="text-4xl font-black text-center mb-25 text-blue-950">
-    چگونه از ایده تا <span className="text-amber-500">تحویل نهایی</span> همراه شما هستیم؟
+    مسیر کار؛ از مشاوره تا <span className="text-amber-500">تحویل</span>
   </h2>
   
   <div className="max-w-6xl mx-auto grid md:grid-cols-4 gap-8">
     {[
       { step: "۰۱", title: "مشاوره", desc: "نیازسنجی و تحلیل فنی پروژه" },
       { step: "۰۲", title: "طراحی", desc: "ارائه پیش‌نمایشِ اختصاصی" },
-      { step: "۰۳", title: "توسعه", desc: "کدنویسی بهینه و هوشمند" },
+      { step: "۰۳", title: "توسعه", desc: "ساخت مرحله‌ای و تست" },
       { step: "۰۴", title: "تحویل", desc: "آموزش و یک ماه پشتیبانی رایگان" }
     ].map((item, i) => (
       <div key={i} className="flex flex-col items-center text-center">
         
         {/* دایره چرخان */}
-        <div className="relative w-24 h-24 mb-8 animate-spin">
+        <div className="relative w-24 h-24 mb-8">
           <div className="w-24 h-24 bg-amber-500 rounded-full flex items-center justify-center shadow-lg">
             {/* فونت عدد استپ بسیار بلد */}
             <div className="text-white text-3xl font-black tracking-tighter">
@@ -299,7 +299,7 @@ const projects = [
       <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full border-4 border-amber-500 overflow-hidden shadow-2xl">
         <img 
             src={optImg("https://res.cloudinary.com/ljt42uzz/image/upload/v1795451391/proweb.jpg", "w_400")} 
-            alt="متخصص هوشمندسازی و وب" 
+            alt="تصویر پروفایل" 
             loading="lazy" decoding="async" 
             className="w-full h-full object-cover"
         />
@@ -309,30 +309,30 @@ const projects = [
 {/* ستون متن */}
     <div className="text-right">
       <p className="text-xl sm:text-2xl text-amber-500 font-bold tracking-wide mb-2">
-        درباره ما
+        درباره‌ی من
       </p>
       <h2 className="text-2xl sm:text-4xl font-extrabold text-white mb-4 sm:mb-6 leading-snug">
-        داستان ما؛ فراتر از اعداد
+        کارهای تکراری را به سیستم تبدیل می‌کنم
       </h2>
       <div className="w-24 h-1.5 bg-amber-500 rounded-full mb-6"></div>
 
       <p className="text-base sm:text-lg text-white leading-relaxed text-justify md:text-right mb-4">
-        من متخصصِ مدیریت و تحلیل داده در اکسل هستم و حالا با همین نگاهِ دقیق و داده‌محور، وارد دنیای طراحی وب شده‌ام. رویکردِ من در پروژه‌ها این است:
+        من متخصص مدیریت و تحلیل داده در اکسل هستم و با همین نگاه دقیق و داده‌محور، وب‌اپلیکیشن و سیستم‌های مدیریتی هم می‌سازم. هدفم خودکار کردن کارهای تکراری کسب‌وکارها و سازمان‌هاست. رویکردم در پروژه‌ها این است:
       </p>
 
       <ul className="space-y-3 text-base sm:text-lg font-semibold text-white text-right leading-relaxed">
-        <li>• تبدیلِ داده‌های پیچیده به داشبوردهای مدیریتیِ ساده</li>
-        <li>• ساختِ وب‌سایت‌های کاربردی با تمرکز بر نظم، کارایی، هوشمند و دقیق</li>
-        <li>• یادگیری و پیاده‌سازی جدیدترین راهکارها و هوشمندسازی کسب‌وکارهای کوچک</li>
+        <li>• تبدیل داده‌های پیچیده به داشبوردهای مدیریتی ساده</li>
+        <li>• ساخت وب‌سایت و وب‌اپلیکیشن کاربردی با تمرکز بر نظم و کارایی (مثل سیستم مدیریت رستوران و پلتفرم مدیریت تور)</li>
+        <li>• خودکارسازی کارهای تکراری مثل ثبت اطلاعات، گزارش‌گیری و پیگیری، برای کسب‌وکارها و سازمان‌ها</li>
       </ul>
     </div>
   </div>
 </section>
 
 {/* بخش فراخوان  */}
-<section className="flex flex-col items-center justify-center py-25 bg-white-950">
+<section className="flex flex-col items-center justify-center py-25 bg-white">
      {/* عنوان - فاصله از پایین (mb-10) بیشتر شد تا از آیکون فاصله بگیرد */}
-  <h2 className="text-3xl md:text-3xl font-black text-blue text-center px-10 mb-12">
+  <h2 className="text-3xl md:text-3xl font-black text-blue-950 text-center px-10 mb-12">
     آیا می‌دانید چقدر از وقتتان صرف کارهای تکراری می‌شود؟
   </h2>
  
@@ -632,23 +632,23 @@ const projects = [
       'iU4RrJwUhH5MO3M7X'
     );
 
-    // ۲. ذخیره در Supabase
-    // حتماً مطمئن شوید supabase قبلاً در این فایل تعریف شده است
-// ۲. ذخیره در Supabase
-    // حتماً مطمئن شوید supabase قبلاً در این فایل تعریف شده است
-    const { error: dbError } = await getSupabase()
-      .from('contacts')
-      .insert([
-        { 
-          name: restaurantName, 
-          phone: userPhone, 
-          email: userEmail, 
-          orders: orders,
-          calc_result: result 
-        }
-      ]);
-
-    if (dbError) throw dbError; // اگر خطایی در دیتابیس بود به catch برود
+    // ۲. ذخیره در Supabase (اگر خطا داد، چون ایمیل رفته، کاربر خطا نمی‌بیند)
+    try {
+      const { error: dbError } = await getSupabase()
+        .from('contacts')
+        .insert([
+          { 
+            name: restaurantName, 
+            phone: userPhone, 
+            email: userEmail, 
+            orders: orders,
+            calc_result: result 
+          }
+        ]);
+      if (dbError) console.error("Supabase error:", dbError);
+    } catch (dbErr) {
+      console.error("Supabase error:", dbErr);
+    }
 
     alert("درخواست شما با موفقیت ثبت و ارسال شد.");
     setIsModalOpen(false);

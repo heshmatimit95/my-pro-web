@@ -1,7 +1,10 @@
 'use client'
-import { useEffect } from 'react';
 import Link from 'next/link';
-export default function Footer({ setIsTimeModalOpen }: any) {
+export default function Footer({
+  setIsTimeModalOpen,
+}: {
+  setIsTimeModalOpen?: (open: boolean) => void;
+}) {
 
   return (
     <footer className="bg-[#0b2447] text-white py-16 px-8">
@@ -10,15 +13,15 @@ export default function Footer({ setIsTimeModalOpen }: any) {
         
         {/* ستون اول: معرفی (سمت راست) */}
         <div className="space-y-4">
-          <h3 className="text-2xl font-black text-amber-500">هوشمندسازی مای پرو وب؛ راهکار جامع خودکارسازی کسب‌ وکارها</h3>
+          <h3 className="text-2xl font-black text-amber-500">مای پرو وب؛ خودکارسازی کارهای تکراری</h3>
           <p className="text-slate-300 text-sm leading-relaxed">
-            MyProWeb؛ جایی که اعداد، به زبان سود صحبت می‌کنند. ما با ترکیب هوش مصنوعی و اتوماسیون اکسل، فرآیندهای کسب‌وکار شما را سریع‌تر، دقیق‌تر و هوشمندتر می‌کنیم. با یک کلیک بر روی دکمه زیر رایگان زمان هدر رفته را محاسبه کنید.
+            کارهای تکراری شما را بررسی می‌کنم و با اکسل یا وب‌اپلیکیشن به سیستمی ساده تبدیل می‌کنم. با دکمه‌ی زیر، زمان و هزینه‌ی تقریبی کارهای تکراری‌تان را محاسبه کنید.
           </p>
           <button 
-            onClick={() => setIsTimeModalOpen(true)}
+            onClick={() => setIsTimeModalOpen?.(true)}
             className="bg-amber-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-amber-600 transition shadow-lg"
           >
-            ماشین‌حسابِ زمان از دست رفته
+            محاسبه‌ی زمان کارهای تکراری
           </button>
         </div>
 
@@ -36,7 +39,7 @@ export default function Footer({ setIsTimeModalOpen }: any) {
 </Link>
       </li>
       <li>
-        <Link href="/portfolio#projects" className="hover:text-amber-500 transition-colors">نمونه پروژه‌های سودآور</Link>
+        <Link href="/portfolio#projects" className="hover:text-amber-500 transition-colors">نمونه‌کارها</Link>
       </li>
       <li>
         <p> <Link href="/contact" className="hover:text-amber-500 transition-colors">پشتیبانی فنی در ساعات اداری</Link></p>
@@ -82,7 +85,7 @@ export default function Footer({ setIsTimeModalOpen }: any) {
 
       {/* کپی‌رایت */}
       <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-blue-900 text-center text-slate-300 text-xs">
-        تمامی حقوق این سایت متعلق به «هوشمندسازی مای پرو وب» است. ۱۴۰۵ ©
+        تمامی حقوق این سایت متعلق به «مای پرو وب» است. ۱۴۰۵ ©
      
       </div>
     

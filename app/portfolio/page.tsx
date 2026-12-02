@@ -334,7 +334,7 @@ export default function Portfolio() {
       <section id="result" className="scroll-mt-20 py-34 bg-slate-50">
         <div className="max-w-6xl mx-auto px-8">
           <h2 className="text-3xl font-black text-center mb-12 text-blue-950">کارها در یک نگاه</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto bodre border-amber-500">
             <Counter from={0} to={projects.length} title="پروژه‌ی نمونه‌کار در این صفحه" showPercent={false} />
             <Counter from={0} to={projects.filter((p) => p.liveLink).length} title="دموی زنده‌ی قابل مشاهده" showPercent={false} />
           </div>
