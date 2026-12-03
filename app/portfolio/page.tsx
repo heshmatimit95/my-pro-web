@@ -295,7 +295,7 @@ export default function Portfolio() {
                 <div className="w-12 h-12 bg-blue-950 rounded-full flex items-center justify-center text-white font-black">ش</div>
                 <div>
                   <p className="font-bold text-blue-950">مهندس شاهین حسین‌نژاد</p>
-                  <p className="text-sm text-slate-600">مدیر تیم اداره بهبود فرایندها و روشهای  شرکت مخابرات ایران- منطقه تهران </p>
+                  <p className="text-sm text-slate-600">مدیر تیم اداره بهبود فرایندها و روشهای  شرکت مخابرات منطقه تهران </p>
                 </div>
               </div>
             </div>

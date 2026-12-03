@@ -681,7 +681,7 @@ const projects = [
           <input 
             required 
             type="tel" 
-            placeholder="شماره تماس (مثال: 09121234567) *" 
+            placeholder="شماره تماس (مثال: 09120000000) *" 
             dir="ltr" 
             value={userPhone} 
             pattern="[0-9]{10,11}"
@@ -860,7 +860,7 @@ const projects = [
         />
         <input 
           type="tel" 
-          placeholder="شماره تماس (مثال: 09123456789)" 
+          placeholder="شماره تماس (مثال: 0912000000)" 
           dir="ltr" 
           maxLength={11}
           value={userPhone} 
