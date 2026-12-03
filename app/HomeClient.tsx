@@ -196,7 +196,7 @@ const projects = [
     id: 1, 
     title: "پلتفرم جامع مدیریت تور و لیدری (لیدرا)", 
     desc: "مدیریت تورها، پکیج‌ها، ثبت‌نام مسافران و امور مالی (نسخه‌ی نمایشی)", 
-    href: "https://lidera.ir",
+    href: "https://lidera-demo.ir",
     video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795474610/lidera.mp4", 
    fullDetail: `پراکندگی اطلاعات تورها، پیگیری دستی ثبت‌نام‌ها و حساب‌وکتاب‌های زمان‌بر، چالش اصلی لیدرها و برگزارکنندگان تور است. لیدرا یک پلتفرم چندمستأجره برای مدیریت تور است که فرآیندهای اجرای تور را در یک محیط یکپارچه جمع می‌کند. نسخه‌ی نمایشی با داده‌ی نمونه ساخته شده و پرداخت آنلاین واقعی ندارد.
 `, 
@@ -408,7 +408,7 @@ const projects = [
               rel="noopener"
               className="inline-block mt-3 text-sm font-bold text-amber-600 underline hover:text-amber-500"
             >
-              آشنایی با پلتفرم مدیریت تور لیدرا (lidera.ir)
+              آشنایی با پلتفرم مدیریت تور لیدرا (lidera-demo.ir)
             </a>
           )}
         </div>
