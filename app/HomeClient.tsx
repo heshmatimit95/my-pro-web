@@ -6,7 +6,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { getSupabase } from "@/lib/supabase";
 import { useState, useEffect, useRef } from 'react';
-import { Send, MessageCircle, Home as HomeIcon, FolderKanban, TrendingUp } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import CommentList from '../CommentList';
 import { IoLogoWhatsapp } from "react-icons/io";
@@ -20,9 +20,24 @@ import 'swiper/css/pagination';
 import "yet-another-react-lightbox/styles.css";
 import TimeCalculatorModal from "../components/TimeCalculatorModal";
 import { WORK_DAYS_PER_MONTH, AUTOMATION_SHARE, DEFAULT_HOURLY_VALUE, formatNum } from "@/lib/calc";
+import { projects as allProjects } from "./portfolio/projectscontent";
 
 // لایت‌باکس سنگین است و فقط پس از آماده شدن صفحه بارگذاری می‌شود
 const Lightbox = dynamic(() => import("yet-another-react-lightbox"), { ssr: false });
+
+// ---------- اعداد فارسی/عربی -> انگلیسی (برای فیلدهای عددی) ----------
+const toEn = (s: string) =>
+  s
+    .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+    .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+const cleanInt = (s: string) => toEn(s).replace(/[^0-9]/g, "");
+const cleanDec = (s: string) => toEn(s).replace(/٫/g, ".").replace(/[^0-9.]/g, "");
+
+// ---------- لینک به صفحه‌ی کامل هر پروژه (از همان منبع داده‌ی پورتفولیو) ----------
+const slugStarting = (prefix: string) => allProjects.find((p) => p.slug.startsWith(prefix))?.slug;
+const asilSlug = slugStarting("asil");
+const lideraSlug = slugStarting("lidera");
+const shahoSlug = slugStarting("shaho");
 
 // ---------- بهینه‌سازی سرعت (Cloudinary + لود تنبل) ----------
 // تصویر: فرمت و کیفیت خودکار + عرض مناسب، به‌جای فایل PNG اصلی و سنگین
@@ -86,8 +101,7 @@ function LazyVideo({ src, poster, className }: { src: string; poster?: string; c
 // سوالات متداول (هم برای نمایش در صفحه و هم برای داده‌ی ساختاریافته FAQPage)
 const FAQS = [
   { q: "آیا وب‌سایت‌های شما امنیت کافی دارند؟", a: "اصول امنیتی استاندارد (بر اساس توصیه‌های OWASP) را رعایت می‌کنم؛ از جمله HTTPS با گواهی SSL معتبر، اعتبارسنجی ورودی فرم‌ها، محدودسازی دسترسی‌ها و به‌روزرسانی کتابخانه‌ها. هیچ سیستمی ریسک صفر ندارد، ولی این اقدامات ریسک را به‌طور جدی کاهش می‌دهند." },
-  { q: "آیا وب‌ سایت ما می‌تواند به فایل‌های اکسل متصل شود؟",a:"در کنار طراحی وب، یکپارچه‌سازی سیستم‌های داده‌محور هم کار من است. می‌توانم وب‌ سایت شما را به گونه‌ای طراحی کنم که داده‌های خروجیِ اکسل‌تان را به راحتی در پنل مدیریتی‌تان تحلیل و مشاهده کنید." 
-},
+  { q: "آیا وب‌ سایت ما می‌تواند به فایل‌های اکسل متصل شود؟", a: "در کنار طراحی وب، یکپارچه‌سازی سیستم‌های داده‌محور هم کار من است. می‌توانم وب‌ سایت شما را به گونه‌ای طراحی کنم که داده‌های خروجیِ اکسل‌تان را به راحتی در پنل مدیریتی‌تان تحلیل و مشاهده کنید." },
   { q: "آیا سیستم با نرم‌افزارهای موجود سازگار است؟", a: "بسته به نرم‌افزار شما، امکان اتصال یا تبادل داده (مثلاً از طریق فایل اکسل یا API) در جلسه‌ی مشاوره بررسی می‌شود. تا قبل از بررسی، قول اتصال به هر نرم‌افزاری را نمی‌دهم." },
   { q: "زمان تحویل پروژه اکسل چقدر است؟", a: "با توجه به تحلیل نیازهای شما، زمان‌بندی دقیق در جلسه مشاوره و پیش از شروع کار، مکتوب مشخص می‌شود. پروژه‌های کوچک‌تر معمولاً در ۷ تا ۱۵ روز کاری تحویل می‌شوند و پروژه‌های بزرگ‌تر زمان بیشتری می‌خواهند." },
   { q: "آیا پس از تحویل، پشتیبانی فنی ارائه می‌دهید؟", a: "بله. هر پروژه یک ماه پشتیبانی رایگان برای رفع خطا و پاسخ به سؤال‌ها دارد و همراه آموزش (فیلم یا جلسه) تحویل می‌شود. پس از آن می‌توانید قرارداد نگهداری و توسعه ببندید." },
@@ -115,18 +129,18 @@ export default function ContactHeader() {
   const [orders, setOrders] = useState("");
   const [result, setResult] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
+  const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
   const [restaurantName, setRestaurantName] = useState("");
   const [userPhone, setUserPhone] = useState("");
   const [userEmail, setUserEmail] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [selectedProjects, setSelectedProjects] = useState<any>(null);
   const [selectedProject, setSelectedProject] = useState<any>(null);
- const [openAsil, setOpenAsil] = useState(false);
-const [indexAsil, setIndexAsil] = useState(0);
+  const [openAsil, setOpenAsil] = useState(false);
+  const [indexAsil, setIndexAsil] = useState(0);
 
-const [openShaho, setOpenShaho] = useState(false);
-const [indexShaho, setIndexShaho] = useState(0);
+  const [openShaho, setOpenShaho] = useState(false);
+  const [indexShaho, setIndexShaho] = useState(0);
 
   const services = [
     { title: "توسعه وب‌سایت‌های داینامیک", desc: "طراحی پنل‌های مدیریت و سامانه‌های اختصاصی متناسب با کسب‌وکار شما.", icon: "🌐" },
@@ -138,12 +152,12 @@ const [indexShaho, setIndexShaho] = useState(0);
   const handleSubmit = async (e: any) => {
     e.preventDefault();
     setLoading(true);
-    
+
     const name = e.target.name.value;
     const message = e.target.message.value;
 
     const { error } = await getSupabase().from('ccomments').insert([{ name, message }]);
-    
+
     if (error) {
       alert("خطا در ثبت: " + error.message);
     } else {
@@ -154,33 +168,33 @@ const [indexShaho, setIndexShaho] = useState(0);
   };
 
 
-const handleContactSubmit = async (e: any) => {
-  e.preventDefault();
-  setLoading(true);
+  const handleContactSubmit = async (e: any) => {
+    e.preventDefault();
+    setLoading(true);
 
-  // ۱. اول عملیات ذخیره در Supabase
-  const { error: dbError } = await getSupabase()
-    .from('contacts')
-    .insert([
-      { 
-        name: restaurantName, 
-        phone: userPhone, 
-        email: userEmail, 
-        orders: orders,
-        calc_result: result 
-      }
-    ]);
+    // ۱. اول عملیات ذخیره در Supabase
+    const { error: dbError } = await getSupabase()
+      .from('contacts')
+      .insert([
+        {
+          name: restaurantName,
+          phone: userPhone,
+          email: userEmail,
+          orders: orders,
+          calc_result: result
+        }
+      ]);
 
-  if (dbError) {
-    alert("خطا در ذخیره دیتابیس: " + dbError.message);
-  } else {
-    // ۲. اگر ذخیره شد، حالا ایمیل را بفرست
-    alert("با موفقیت ثبت شد!");
-    // اینجا کد emailjs را قرار بده
-  }
-  
-  setLoading(false);
-};
+    if (dbError) {
+      alert("خطا در ذخیره دیتابیس: " + dbError.message);
+    } else {
+      // ۲. اگر ذخیره شد، حالا ایمیل را بفرست
+      alert("با موفقیت ثبت شد!");
+      // اینجا کد emailjs را قرار بده
+    }
+
+    setLoading(false);
+  };
 
   const handleSupportClick = () => {
     setShowMessage(true);
@@ -191,18 +205,18 @@ const handleContactSubmit = async (e: any) => {
 
 
 
-const projects = [
-  { 
-    id: 1, 
-    title: "پلتفرم جامع مدیریت تور و لیدری (لیدرا)", 
-    desc: "مدیریت تورها، پکیج‌ها، ثبت‌نام مسافران و امور مالی (نسخه‌ی نمایشی)", 
-    href: "https://lidera-demo.ir",
-    video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795474610/lidera.mp4", 
-   fullDetail: `پراکندگی اطلاعات تورها، پیگیری دستی ثبت‌نام‌ها و حساب‌وکتاب‌های زمان‌بر، چالش اصلی لیدرها و برگزارکنندگان تور است. لیدرا یک پلتفرم چندمستأجره برای مدیریت تور است که فرآیندهای اجرای تور را در یک محیط یکپارچه جمع می‌کند. نسخه‌ی نمایشی با داده‌ی نمونه ساخته شده و پرداخت آنلاین واقعی ندارد و درصورت درخواست و نیاز گذاشته می شود.
-`, 
-    color: "from-amber-500 to-orange-600" 
-  },
-]
+  const projects = [
+    {
+      id: 1,
+      title: "پلتفرم جامع مدیریت تور و لیدری (لیدرا)",
+      desc: "مدیریت تورها، پکیج‌ها، ثبت‌نام مسافران و امور مالی (نسخه‌ی نمایشی)",
+      href: "https://lidera-demo.ir",
+      video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795474610/lidera.mp4",
+      fullDetail: `پراکندگی اطلاعات تورها، پیگیری دستی ثبت‌نام‌ها و حساب‌وکتاب‌های زمان‌بر، چالش اصلی لیدرها و برگزارکنندگان تور است. لیدرا یک پلتفرم چندمستأجره برای مدیریت تور است که فرآیندهای اجرای تور را در یک محیط یکپارچه جمع می‌کند. نسخه‌ی نمایشی با داده‌ی نمونه ساخته شده و پرداخت آنلاین واقعی ندارد و درصورت درخواست و نیاز گذاشته می شود.
+`,
+      color: "from-amber-500 to-orange-600"
+    },
+  ]
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900 pt-20" dir="rtl">
@@ -215,40 +229,38 @@ const projects = [
                {selectedImage && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
              onClick={() => setSelectedImage(null)}>
-          <img src={selectedImage} className="max-w-full max-h-full rounded-2xl" />
+          <img src={selectedImage} alt="" className="max-w-full max-h-full rounded-2xl" />
         </div>
-      )}  
+      )}
 <section className="bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white w-full flex flex-col justify-center items-center pt-25 pb-25">
 
-
-
   <div className="text-4xl md:text-6xl font-black tracking-tighter text-center">
-
     My<span className="text-amber-500">Pro</span>Web
-
   </div>
 
   {/* متن توضیحات با فاصله استاندارد از عنوان */}
-
-  <p className="mt-8  text-3xl md:text-2xl font-black tracking-tighter text-center">
-
- کارهای دستی و تکراری‌ات را به سیستم تبدیل می‌کنم
-
+  <p className="mt-8 px-4 text-2xl md:text-3xl font-black tracking-tighter text-center">
+    کارهای دستی و تکراری‌ات را به سیستم تبدیل می‌کنم
   </p>
 
   <h1 className="mt-6 text-xl md:text-2xl text-blue-100 max-w-2xl text-center leading-relaxed px-4 font-normal">
-
-   خودکارسازی کارهای تکراری | داشبورد اکسل و وب‌اپلیکیشن سفارشی
-
+    خودکارسازی کارهای تکراری | داشبورد اکسل و وب‌اپلیکیشن سفارشی
   </h1>
-  {/* دکمه با فاصله استاندارد از متن */}
 
-  <div className="mt-8">
-<Link
-  href="/portfolio"  className="inline-block px-8 py-4 bg-white text-blue-950 font-black rounded-xl hover:scale-105 transition-transform shadow-lg border-2 "
->
-  مشاهده نمونه‌کارها
-</Link>
+  {/* دکمه‌ها: اول هدف اصلی (محاسبه/مشاوره)، بعد نمونه‌کارها */}
+  <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 px-4">
+    <a
+      href="#calculator"
+      className="inline-block px-8 py-4 bg-amber-500 text-blue-950 font-black rounded-xl hover:scale-105 transition-transform shadow-lg text-center"
+    >
+      محاسبه‌ی رایگان وقت قابل آزادسازی
+    </a>
+    <Link
+      href="/portfolio"
+      className="inline-block px-8 py-4 bg-white text-blue-950 font-black rounded-xl hover:scale-105 transition-transform shadow-lg text-center"
+    >
+      مشاهده نمونه‌کارها
+    </Link>
   </div>
 
 </section>
@@ -260,7 +272,7 @@ const projects = [
   <h2 className="text-4xl font-black text-center mb-25 text-blue-950">
     مسیر کار؛ از مشاوره تا <span className="text-amber-500">تحویل</span>
   </h2>
-  
+
   <div className="max-w-6xl mx-auto grid md:grid-cols-4 gap-8">
     {[
       { step: "۰۱", title: "مشاوره", desc: "نیازسنجی و تحلیل فنی پروژه" },
@@ -269,18 +281,16 @@ const projects = [
       { step: "۰۴", title: "تحویل", desc: "آموزش و یک ماه پشتیبانی رایگان" }
     ].map((item, i) => (
       <div key={i} className="flex flex-col items-center text-center">
-        
-        {/* دایره چرخان */}
+
+        {/* دایره */}
         <div className="relative w-24 h-24 mb-8">
           <div className="w-24 h-24 bg-amber-500 rounded-full flex items-center justify-center shadow-lg">
-            {/* فونت عدد استپ بسیار بلد */}
             <div className="text-white text-3xl font-black tracking-tighter">
               {item.step}
             </div>
           </div>
         </div>
 
-        {/* عنوان و توضیحات همگی با فونت بلک (ضخیم) */}
         <h3 className="text-xl font-black text-blue-950 mb-3">{item.title}</h3>
         <p className="text-slate-900 text-sm font-black leading-relaxed max-w-[200px]">
           {item.desc}
@@ -291,16 +301,15 @@ const projects = [
 </section>
 
 <section id="aboutus" className="py-25 bg-gradient-to-t from-blue-950 to-slate-900 text-white px-8">
-  {/* اینجا gap-12 را به gap-6 تغییر دادم تا فاصله دو ستون کم شود */}
   <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-0 items-center">
-    
-    {/* ستون عکس - متمایل به چپِ کامل */}
+
+    {/* ستون عکس */}
     <div className="flex justify-center md:justify-start md:pl-16 items-center">
       <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full border-4 border-amber-500 overflow-hidden shadow-2xl">
-        <img 
-            src={optImg("https://res.cloudinary.com/ljt42uzz/image/upload/v1795451391/proweb.jpg", "w_400")} 
-            alt="تصویر پروفایل" 
-            loading="lazy" decoding="async" 
+        <img
+            src={optImg("https://res.cloudinary.com/ljt42uzz/image/upload/v1795451391/proweb.jpg", "w_400")}
+            alt="تصویر سازنده‌ی MyProWeb، متخصص داشبورد اکسل و وب‌اپلیکیشن"
+            loading="lazy" decoding="async"
             className="w-full h-full object-cover"
         />
       </div>
@@ -331,21 +340,19 @@ const projects = [
 
 {/* بخش فراخوان  */}
 <section className="flex flex-col items-center justify-center py-25 bg-white">
-     {/* عنوان - فاصله از پایین (mb-10) بیشتر شد تا از آیکون فاصله بگیرد */}
   <h2 className="text-3xl md:text-3xl font-black text-blue-950 text-center px-10 mb-12">
     آیا می‌دانید چقدر از وقتتان صرف کارهای تکراری می‌شود؟
   </h2>
- 
-  {/* آیکون - mb-4 مقدار کمی است تا فلش به دکمه نزدیک بماند */}
+
   <div className="animate-bounce mb-6 text-cyan-400">
     <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
     </svg>
-      </div>
-  {/* باکس نارنجی */}
-  <a 
-  href="#calculator"
-      className="bg-amber-500 hover:bg-amber-400 text-blue-950 px-8 py-4 rounded-full text-lg font-black shadow-lg shadow-amber-500/30 transition-all hover:scale-105 cursor-pointer"
+  </div>
+
+  <a
+    href="#calculator"
+    className="bg-amber-500 hover:bg-amber-400 text-blue-950 px-8 py-4 rounded-full text-lg font-black shadow-lg shadow-amber-500/30 transition-all hover:scale-105 cursor-pointer text-center"
   >
     زمان و هزینه‌ی کارهای تکراری خود را محاسبه کنید
   </a>
@@ -382,15 +389,20 @@ const projects = [
         ))}
       </Swiper>
       <Lightbox open={openAsil} close={() => setOpenAsil(false)} index={indexAsil} slides={[
-        {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451401/asil1.png'}, {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451393/asil2.png'}, {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451395/asil3.png'}, {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451395/asil4.png'}, 
+        {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451401/asil1.png'}, {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451393/asil2.png'}, {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451395/asil3.png'}, {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451395/asil4.png'},
         {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451393/asil5.png'}, {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451393/asil6.png'}, {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451394/asil7.png'}, {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451395/asil8.png'}, {src: 'https://res.cloudinary.com/ljt42uzz/image/upload/f_auto,q_auto,w_1600/v1795451395/asil9.png'}
       ]} />
+      {asilSlug && (
+        <Link href={`/portfolio/${asilSlug}`} className="mt-4 text-center text-sm font-bold text-amber-600 hover:underline">
+          صفحه‌ی کامل این پروژه
+        </Link>
+      )}
     </motion.div>
 
     {/* کارت ۲: پروژه‌های داینامیک */}
     {projects.map((pro) => (
       <motion.div key={pro.id} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-slate-50 rounded-3xl p-6 shadow-lg border border-slate-300 flex flex-col justify-between">
-        <h3 className="text-xl font-bold text-blue-950   text-center  ">   {pro.title}</h3>
+        <h3 className="text-xl font-bold text-blue-950 text-center">{pro.title}</h3>
         <div>
           <div className={`h-40 rounded-2xl mb-6 overflow-hidden ${!pro.video ? `bg-gradient-to-tr ${pro.color}` : ""}`}>
             {pro.video ? (
@@ -399,17 +411,24 @@ const projects = [
               <div className="w-full h-full opacity-90 gap-2"></div>
             )}
           </div>
-        
+
           <p className="font-bold text-blue-950 text-sm">{pro.desc}</p>
           {pro.href && (
             <a
               href={pro.href}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               className="inline-block mt-3 text-sm font-bold text-amber-600 underline hover:text-amber-500"
             >
               آشنایی با پلتفرم مدیریت تور لیدرا (lidera-demo.ir)
             </a>
+          )}
+          {lideraSlug && (
+            <div>
+              <Link href={`/portfolio/${lideraSlug}`} className="inline-block mt-2 text-sm font-bold text-blue-950 hover:underline">
+                صفحه‌ی کامل این پروژه
+              </Link>
+            </div>
           )}
         </div>
         <button onClick={() => setSelectedProject(pro)} className="w-full py-3 mt-6 rounded-xl border-2 border-amber-500 font-bold bg-amber-500 text-white transition-all">
@@ -421,7 +440,7 @@ const projects = [
     {/* کارت ۳: تور شاهو */}
 <motion.div whileHover={{ scale: 1.05 }} className="h-full bg-white rounded-3xl border border-slate-200 shadow-lg p-6 flex flex-col overflow-hidden">
   <h3 className="text-xl font-bold text-blue-950 mb-4 text-center">گالری پروژه تور گردشگری شاهو</h3>
-  
+
   {/* تعریف آرایه تصاویر شاهو تور برای استفاده همزمان در سوییپر و لایت‌باکس */}
   {(() => {
     const shahoSlides = [
@@ -440,19 +459,19 @@ const projects = [
 
     return (
       <>
-        <Swiper 
-          modules={[Navigation, Pagination]} 
-          navigation 
-          pagination={{ clickable: true }} 
+        <Swiper
+          modules={[Navigation, Pagination]}
+          navigation
+          pagination={{ clickable: true }}
           className="w-full h-auto rounded-2xl"
         >
           {shahoSlides.map((item, idx) => (
-            <SwiperSlide 
-              key={idx} 
-              className="pb-8 cursor-pointer" 
-              onClick={() => { 
-                setIndexShaho(idx); 
-                setOpenShaho(true); 
+            <SwiperSlide
+              key={idx}
+              className="pb-8 cursor-pointer"
+              onClick={() => {
+                setIndexShaho(idx);
+                setOpenShaho(true);
               }}
             >
               <figure className="flex flex-col">
@@ -466,18 +485,23 @@ const projects = [
           ))}
         </Swiper>
 
-        {/* لایت‌باکس اصلاح شده: حالا اسلایدها دقیقاً همان تصاویر بالا را مپ می‌کنند */}
-        <Lightbox 
-          open={openShaho} 
-          close={() => setOpenShaho(false)} 
-          index={indexShaho} 
+        {/* لایت‌باکس: اسلایدها دقیقاً همان تصاویر بالا را مپ می‌کنند */}
+        <Lightbox
+          open={openShaho}
+          close={() => setOpenShaho(false)}
+          index={indexShaho}
           controller={{ closeOnBackdropClick: true }}
           on={{ view: ({ index }) => setIndexShaho(index) }} // آپدیت وضعیت ایندکس هنگام ورق زدن در لایت‌باکس
-          slides={shahoSlides.map(slide => ({ src: optImg(slide.src, "w_1600") }))} 
+          slides={shahoSlides.map(slide => ({ src: optImg(slide.src, "w_1600") }))}
         />
       </>
     );
   })()}
+  {shahoSlug && (
+    <Link href={`/portfolio/${shahoSlug}`} className="mt-4 text-center text-sm font-bold text-amber-600 hover:underline">
+      صفحه‌ی کامل این پروژه
+    </Link>
+  )}
 </motion.div>
   </div>
 </section>
@@ -491,21 +515,21 @@ const projects = [
     <h2 className="text-4xl font-black text-center mb-16 text-blue-950">
       پاسخ به <span className="text-amber-500">سوالات شما</span>
     </h2>
-    
+
     <div className="space-y-4">
       {FAQS.map((faq, i) => (
-        <details 
-          key={i} 
-          name="faq-accordion" 
+        <details
+          key={i}
+          name="faq-accordion"
           className="group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300"
         >
           <summary className="p-6 font-black text-blue-950 text-lg list-none flex justify-between items-center cursor-pointer">
             {faq.q}
             <span className="bg-slate-100 p-2 rounded-full group-open:bg-amber-500 group-open:text-white transition-colors">
-              <svg 
-                className="w-5 h-5 transition-transform group-open:rotate-180" 
-                fill="none" 
-                stroke="currentColor" 
+              <svg
+                className="w-5 h-5 transition-transform group-open:rotate-180"
+                fill="none"
+                stroke="currentColor"
                 viewBox="0 0 24 24"
               >
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7"></path>
@@ -522,52 +546,48 @@ const projects = [
 </section>
 
      {/* بخش محاسبه‌گر هوشمند */}
-      <section id="calculator"   className="py-20 px-8 bg-blue-950 text-blue-950 text-center">
+      <section id="calculator" className="py-20 px-8 bg-blue-950 text-blue-950 text-center">
      <div className="flex flex-col items-center mb-6">
   <div className="p-4 bg-white/10 rounded-full text-amber-400 mb-4">
     <TrendingUp size={48} strokeWidth={2.5} />
   </div>
   <h2 className="text-3xl font-black text-white"> چقدر از زمانِ کارهای تکراری‌تان قابل آزادسازی است؟</h2>
 </div>
-      
+
         <div className="max-w-xl mx-auto bg-white/5 p-10 rounded-[2rem] backdrop-blur-md border border-white/20">
           <p className="mb-2 text-white text-lg font-medium">یک کارِ تکراری را در نظر بگیرید (مثلاً ثبت سفارش، صدور فاکتور، ورود اطلاعات به اکسل، تهیه‌ی گزارش).</p>
           <p className="mb-4 text-white/80 text-sm">روزانه چند بار آن را انجام می‌دهید؟</p>
           <div className="relative w-full">
-            <input 
-              type="number" 
+            <input
+              type="text"
+              inputMode="numeric"
               value={orders}
-              placeholder="مثال: ۲۰" 
-              onChange={(e) => { setOrders(e.target.value); setResult(null); }}
-              style={{ MozAppearance: 'textfield' }}
-              className="w-full p-4 rounded-xl bg-white text-blue-950 placeholder-blue-400 text-center font-bold text-xl outline-none border-2 border-blue-400 focus:border-cyan-400 pr-4 pl-12" 
+              placeholder="مثال: ۲۰"
+              onChange={(e) => { setOrders(cleanInt(e.target.value)); setResult(null); }}
+              className="w-full p-4 rounded-xl bg-white text-blue-950 placeholder-blue-400 text-center font-bold text-xl outline-none border-2 border-blue-400 focus:border-cyan-400 pr-4 pl-12"
             />
             {orders && (
-              <button onClick={() => { setOrders(""); setResult(null); }} className="absolute left-4 top-1/2 -translate-y-1/2 text-blue-400 hover:text-red-500 transition-colors font-black text-2xl">×</button>
+              <button onClick={() => { setOrders(""); setResult(null); }} aria-label="پاک کردن" className="absolute left-4 top-1/2 -translate-y-1/2 text-blue-400 hover:text-red-500 transition-colors font-black text-2xl">×</button>
             )}
           </div>
           <p className="mt-6 mb-2 text-white/90 text-sm font-medium">هر بار حدوداً چند دقیقه طول می‌کشد؟</p>
-          <input 
-            type="number" 
-            min={0}
-            step={0.5}
+          <input
+            type="text"
+            inputMode="decimal"
             value={taskMinutes}
-            placeholder="مثال: ۵" 
-            onChange={(e) => { setTaskMinutes(e.target.value); setResult(null); }}
-            style={{ MozAppearance: 'textfield' }}
-            className="w-full p-3 rounded-xl bg-white text-blue-950 placeholder-blue-400 text-center font-bold text-lg outline-none border-2 border-blue-300 focus:border-cyan-400" 
+            placeholder="مثال: ۵"
+            onChange={(e) => { setTaskMinutes(cleanDec(e.target.value)); setResult(null); }}
+            className="w-full p-3 rounded-xl bg-white text-blue-950 placeholder-blue-400 text-center font-bold text-lg outline-none border-2 border-blue-300 focus:border-cyan-400"
           />
           <p className="mt-6 mb-2 text-white/90 text-sm font-medium">ارزش تقریبی هر ساعت کار (تومان) — قابل ویرایش:</p>
-          <input 
-            type="number" 
-            min={0}
-            step={10000}
-            value={hourlyValue || ""}
-            onChange={(e) => { setHourlyValue(Math.max(Number(e.target.value) || 0, 0)); setResult(null); }}
-            style={{ MozAppearance: 'textfield' }}
-            className="w-full p-3 rounded-xl bg-white text-blue-950 text-center font-bold text-lg outline-none border-2 border-blue-300 focus:border-cyan-400" 
+          <input
+            type="text"
+            inputMode="numeric"
+            value={hourlyValue ? String(hourlyValue) : ""}
+            onChange={(e) => { setHourlyValue(Number(cleanInt(e.target.value)) || 0); setResult(null); }}
+            className="w-full p-3 rounded-xl bg-white text-blue-950 text-center font-bold text-lg outline-none border-2 border-blue-300 focus:border-cyan-400"
           />
-          <button 
+          <button
             onClick={() => {
               const dailyCount = parseInt(orders || "0");
               const minutes = parseFloat(taskMinutes || "0");
@@ -591,7 +611,7 @@ const projects = [
               <h3 className="font-bold text-cyan-300 mb-3 border-b border-cyan-400/20 pb-2">گزارش اختصاصی شما:</h3>
               <p className="whitespace-pre-line text-sm md:text-base leading-8 text-white/90">{result}</p>
               {result.startsWith("⏳") && (
-              <button 
+              <button
                 onClick={() => setIsModalOpen(true)}
                 className="mt-6 w-full py-4 bg-white text-blue-950 font-black rounded-xl hover:bg-cyan-100 transition-all shadow-xl"
               >
@@ -604,31 +624,31 @@ const projects = [
       * این عدد یک تخمین ساده بر پایه‌ی اعدادی است که خودتان وارد کرده‌اید و فرض‌های گزارش. همه‌ی کارها قابل خودکارسازی نیستند و نتیجه برای هر کسب‌وکار متفاوت است.
     </p>
         </div>
-        
+
       </section>
- 
+
 
 {/* مودال تماس با فیلد محاسبات - اصلاح شده با اعتبارسنجی دقیق */}
 {isModalOpen && (
   <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" dir="rtl">
     <div className="absolute inset-0 bg-blue-950/80 backdrop-blur-sm" onClick={() => setIsModalOpen(false)}></div>
     <div className="relative bg-white w-full max-w-md p-8 rounded-[2rem] shadow-2xl">
-      
-      <button onClick={() => setIsModalOpen(false)} className="absolute top-6 left-6 text-slate-400 hover:text-blue-950 transition-colors">✕</button>
+
+      <button onClick={() => setIsModalOpen(false)} aria-label="بستن" className="absolute top-6 left-6 text-slate-400 hover:text-blue-950 transition-colors">✕</button>
 
       <h3 className="text-2xl font-black text-blue-950 mb-4">دریافت مشاوره رایگان</h3>
 
-      <form 
+      <form
         className="space-y-4"
        onSubmit={async (e) => {
   e.preventDefault();
   try {
     // ۱. ارسال ایمیل
-  
+
     await emailjs.send(
-      'service_4404k4a', 
-      'template_ei26ocg', 
-      { restaurant_name: restaurantName, phone: userPhone, email: userEmail,  calc_result:result , orders: orders   }, 
+      'service_4404k4a',
+      'template_ei26ocg',
+      { restaurant_name: restaurantName, phone: userPhone, email: userEmail,  calc_result:result , orders: orders   },
       'iU4RrJwUhH5MO3M7X'
     );
 
@@ -637,12 +657,12 @@ const projects = [
       const { error: dbError } = await getSupabase()
         .from('contacts')
         .insert([
-          { 
-            name: restaurantName, 
-            phone: userPhone, 
-            email: userEmail, 
+          {
+            name: restaurantName,
+            phone: userPhone,
+            email: userEmail,
             orders: orders,
-            calc_result: result 
+            calc_result: result
           }
         ]);
       if (dbError) console.error("Supabase error:", dbError);
@@ -659,35 +679,36 @@ const projects = [
 }}
       >
         <div className="space-y-4">
-          <input 
-            required 
-            type="text" 
+          <input
+            required
+            type="text"
             placeholder="* نام کسب و کار"
-            value={restaurantName} 
-            onChange={(e) => setRestaurantName(e.target.value)} 
-            className="w-full p-4 bg-slate-100 rounded-xl border border-slate-200 text-right" 
+            value={restaurantName}
+            onChange={(e) => setRestaurantName(e.target.value)}
+            className="w-full p-4 bg-slate-100 rounded-xl border border-slate-200 text-right"
           />
-          
-          <input 
-            required 
-            type="email" 
-            placeholder="ایمیل شما *" 
-            dir="ltr" 
-            value={userEmail} 
-            onChange={(e) => setUserEmail(e.target.value)} 
-            className="w-full p-4 bg-slate-100 rounded-xl border border-slate-200 text-right" 
+
+          <input
+            required
+            type="email"
+            placeholder="ایمیل شما *"
+            dir="ltr"
+            value={userEmail}
+            onChange={(e) => setUserEmail(e.target.value)}
+            className="w-full p-4 bg-slate-100 rounded-xl border border-slate-200 text-right"
           />
-          
-          <input 
-            required 
-            type="tel" 
-            placeholder="شماره تماس (مثال: 09120000000) *" 
-            dir="ltr" 
-            value={userPhone} 
+
+          <input
+            required
+            type="tel"
+            inputMode="numeric"
+            placeholder="شماره تماس (مثال: 09120000000) *"
+            dir="ltr"
+            value={userPhone}
             pattern="[0-9]{10,11}"
             title="لطفاً شماره تماس معتبر (فقط اعداد) وارد کنید"
-            onChange={(e) => setUserPhone(e.target.value)} 
-            className="w-full p-4 bg-slate-100 rounded-xl border border-slate-200 text-right" 
+            onChange={(e) => setUserPhone(cleanInt(e.target.value))}
+            className="w-full p-4 bg-slate-100 rounded-xl border border-slate-200 text-right"
           />
         </div>
 
@@ -707,8 +728,9 @@ const projects = [
 
 
 {/* دکمه شناور رفتن به بالا و پایین */}
-<div className="fixed bottom-8 right-8 z-50 flex flex-col gap-2" dir='right'>
+<div className="fixed bottom-8 right-8 z-50 flex flex-col gap-2">
   <button
+    aria-label="رفتن به بالا یا پایین صفحه"
     onClick={() => {
       // اگر در بالای صفحه هستیم به پایین برو، در غیر این صورت به بالا برو
       if (window.scrollY === 0) {
@@ -724,7 +746,7 @@ const projects = [
     </svg>
   </button>
 
-<div 
+<div
   className="fixed bottom-8 left-8 z-[9999] flex flex-col items-center gap-4"
   onMouseEnter={() => setIsOpen(true)}
   onMouseLeave={() => setIsOpen(false)}
@@ -732,9 +754,9 @@ const projects = [
 {/* دکمه‌های بازشونده */}
 {isOpen && (
   <div className="flex flex-col gap-4 animate-in slide-in-from-bottom-10 fade-in zoom-in duration-300">
-    
+
     {/* واتس‌اپ */}
-    <a href="https://wa.me/989194077618" target="_blank" className="group relative flex items-center justify-end">
+    <a href="https://wa.me/989194077618" target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-end">
       <span className="absolute left-20 hidden group-hover:block bg-white text-black px-4 py-1 rounded-lg shadow-md text-sm whitespace-nowrap">ارتباط واتس‌اپ</span>
       <div className="w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110">
         <IoLogoWhatsapp size={30} color="white" />
@@ -742,7 +764,7 @@ const projects = [
     </a>
 
     {/* تلگرام */}
-    <a href="https://t.me/myproweb56" target="_blank" className="group relative flex items-center justify-end">
+    <a href="https://t.me/myproweb56" target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-end">
       <span className="absolute left-20 hidden group-hover:block bg-white text-black px-4 py-1 rounded-lg shadow-md text-sm whitespace-nowrap">ارتباط تلگرام</span>
       <div className="w-14 h-14 bg-[#3E99D8] rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110">
         <SiTelegram size={30} color="white" />
@@ -750,7 +772,7 @@ const projects = [
     </a>
 
     {/* روبیکا */}
-    <a href="https://rubika.ir/@gloriiia" target="_blank" className="group relative flex items-center  justify-end">
+    <a href="https://rubika.ir/@gloriiia" target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-end">
       <span className="absolute left-20 hidden group-hover:block bg-white text-black px-4 py-1 rounded-lg shadow-md text-sm whitespace-nowrap">ارتباط روبیکا</span>
       <div className="w-14 h-14 !bg-[#A92078] rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
@@ -758,9 +780,9 @@ const projects = [
         </svg>
       </div>
     </a>
-    
+
 {/* لینکدین */}
-    <a href="https://linkedin.com/in/azam-heshmati-b6604b141" target="_blank" className="group relative flex items-center justify-end">
+    <a href="https://linkedin.com/in/azam-heshmati-b6604b141" target="_blank" rel="noopener noreferrer" className="group relative flex items-center justify-end">
       <span className="absolute left-20 hidden group-hover:block bg-white text-black px-4 py-1 rounded-lg shadow-md text-sm whitespace-nowrap">ارتباط در لینکدین</span>
       <div className="w-14 h-14 bg-[#0A66C2] rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110">
         <FaLinkedin size={30} color="white" />
@@ -769,11 +791,11 @@ const projects = [
   </div>
 )}
 
-  {/* دکمه اصلی */}
-{/* دکمه اصلی - بنفش اختصاصی با اولویت بالا */}
-<button 
+{/* دکمه اصلی */}
+<button
+  aria-label={isOpen ? "بستن راه‌های ارتباطی" : "باز کردن راه‌های ارتباطی"}
   onClick={() => setIsOpen(!isOpen)}
-  className="group relative w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all  text-white font-black text-2xl"
+  className="group relative w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all text-white font-black text-2xl"
 >
   {/* شرط isOpen && برای اینکه وقتی منو بسته شد، متن هم حتماً مخفی شود */}
   {isOpen && (
@@ -781,7 +803,7 @@ const projects = [
       بستن
     </span>
   )}
-  
+
   {/* آیکون ضربدر یا مثبت */}
   {isOpen ? "✕" : "+"}
 </button>
@@ -790,37 +812,37 @@ const projects = [
 
 {/* بخش نظرات*/}
 
-<section className="py-20 px-8 bg-slate-850">
+<section className="py-20 px-8 bg-slate-50">
   <div className="max-w-xl mx-auto">
     {/* کارت اصلی با بُردِر آبی */}
-    <div className="bg-slate-850 p-8 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border-2 border-blue-900 relative overflow-hidden">
-      
+    <div className="bg-white p-8 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border-2 border-blue-900 relative overflow-hidden">
+
       {/* دکوراسیون پشتِ فرم */}
       <div className="absolute top-0 right-0 w-32 h-32 bg-blue-100 rounded-full blur-3xl opacity-50"></div>
-      
+
       <h3 className="text-2xl font-black text-blue-950 mb-2 text-center">
         نظر شما برای ما مهم است
       </h3>
-      <p className="text-center text-slate-800 mb-12 text-sm font-bold"> 
+      <p className="text-center text-slate-800 mb-12 text-sm font-bold">
         تجربه‌ت رو با بقیه در میون بذار
       </p>
 
 <form onSubmit={handleSubmit} className="space-y-4 relative">
-  <input 
+  <input
     name="name"
-    type="text" 
-    placeholder="نامِ شما" 
+    type="text"
+    placeholder="نامِ شما"
     required
     className="w-full p-4 rounded-2xl border-2 border-slate-100 bg-blue-100  focus:bg-white  focus:border-blue-100 outline-none transition-all duration-300 placeholder:text-slate-700"
   />
-  <textarea 
+  <textarea
     name="message"
-    placeholder="هر چی دوست داری بنویس..." 
+    placeholder="هر چی دوست داری بنویس..."
     required
     className="w-full p-4 rounded-2xl border-2 border-slate-100 bg-blue-100 focus:bg-white focus:border-blue-100 outline-none transition-all duration-300 h-32 placeholder:text-slate-700 resize-none"
   ></textarea>
-    <button 
-    type="submit" 
+    <button
+    type="submit"
     className="w-full bg-blue-950 text-white font-black py-4 rounded-2xl hover:bg-blue-600 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-xl shadow-blue-200"
   >
     {loading ? "در حال ثبت..." : "ثبت نظر"}
@@ -830,18 +852,18 @@ const projects = [
     </div>
   </div>
   </section>
-{/* مودالِ مشاوره رایگان بدون محاسبات ه */}
 {/* مودالِ مشاوره رایگان با اعتبارسنجی */}
 {isProjectModalOpen && (
   <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" dir="rtl">
     {/* بک‌دراپ بدون قابلیت بسته شدن */}
     <div className="absolute inset-0 bg-blue-950/80 backdrop-blur-sm"></div>
-    
+
     <div className="relative bg-white w-full max-w-md p-8 rounded-[2rem] shadow-2xl">
       <h3 className="text-2xl font-black text-blue-950 mb-4 text-right">دریافت مشاوره رایگان</h3>
-      
+
       {/* دکمه ضربدر */}
-      <button 
+      <button
+        aria-label="بستن"
         onClick={() => setIsProjectModalOpen(false)}
         className="absolute -top-7 -right-7 bg-white border-2 border-slate-200 text-slate-500 p-2 rounded-full shadow-lg hover:text-blue-950 hover:border-blue-950 transition-all z-10"
       >
@@ -851,27 +873,27 @@ const projects = [
       </button>
 
       <div className="space-y-4">
-        <input 
-          type="text" 
-          placeholder="نام کسب وکار.." 
-          value={restaurantName} 
-          onChange={(e) => setRestaurantName(e.target.value)} 
-          className="w-full p-4 bg-slate-100 rounded-xl border border-slate-200 text-right" 
+        <input
+          type="text"
+          placeholder="نام کسب وکار.."
+          value={restaurantName}
+          onChange={(e) => setRestaurantName(e.target.value)}
+          className="w-full p-4 bg-slate-100 rounded-xl border border-slate-200 text-right"
         />
-        <input 
-          type="tel" 
-          placeholder="شماره تماس (مثال: 0912000000)" 
-          dir="ltr" 
+        <input
+          type="tel"
+          inputMode="numeric"
+          placeholder="شماره تماس (مثال: 0912000000)"
+          dir="ltr"
           maxLength={11}
-          value={userPhone} 
+          value={userPhone}
           onChange={(e) => {
-            const val = e.target.value.replace(/[^0-9]/g, ''); // فقط عدد بگیرد
-            setUserPhone(val);
-          }} 
-          className="w-full p-4 bg-slate-100 rounded-xl border border-slate-200 text-right" 
+            setUserPhone(cleanInt(e.target.value)); // فارسی را به انگلیسی تبدیل می‌کند و فقط عدد می‌گیرد
+          }}
+          className="w-full p-4 bg-slate-100 rounded-xl border border-slate-200 text-right"
         />
-        
-        <button 
+
+        <button
           onClick={() => {
             // اعتبارسنجی
             if (restaurantName.trim() === "") {
@@ -891,13 +913,13 @@ const projects = [
             };
 
   emailjs.send(
-              'service_4404k4a', 
-              'template_an9us09', 
-              templateParams, 
+              'service_4404k4a',
+              'template_an9us09',
+              templateParams,
               'iU4RrJwUhH5MO3M7X'
             )
-            .then(() => { 
-              alert("درخواست شما با موفقیت ثبت شد."); 
+            .then(() => {
+              alert("درخواست شما با موفقیت ثبت شد.");
               setRestaurantName("");
               setUserPhone("");
               setIsProjectModalOpen(false);
@@ -917,26 +939,25 @@ const projects = [
 )}
 {selectedProject && (
   <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4" onClick={() => setSelectedProject(null)}>
-    {/* تغییرات اصلی: استفاده از max-h-[90vh] و max-w-2xl */}
     <div className="bg-white p-6 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden" onClick={e => e.stopPropagation()}>
-      
+
       {/* هدر مودال */}
       <div className="flex justify-between items-center mb-4 flex-shrink-0">
         <h2 className="text-xl font-black truncate">{selectedProject.title}</h2>
-        <button onClick={() => setSelectedProject(null)} className="p-2 bg-slate-100 rounded-full hover:bg-slate-200">✕</button>
+        <button onClick={() => setSelectedProject(null)} aria-label="بستن" className="p-2 bg-slate-100 rounded-full hover:bg-slate-200">✕</button>
       </div>
-      
-      {/* کانتینر ویدیو - کمی کوچک‌تر */}
+
+      {/* کانتینر ویدیو */}
       <div className="w-full h-48 md:h-64 rounded-2xl overflow-hidden mb-4 bg-black flex-shrink-0">
-        <video 
-          src={selectedProject.video} 
+        <video
+          src={selectedProject.video}
           poster={videoPoster(selectedProject.video)}
           preload="metadata"
-          controls 
+          controls
           className="w-full h-full object-contain"
         />
       </div>
-      
+
       {/* توضیحات با اسکرول داخلی که از کادر بیرون نزند */}
       <div className="overflow-y-auto flex-grow pr-2">
         <p className="text-base text-slate-600 leading-relaxed whitespace-pre-line">

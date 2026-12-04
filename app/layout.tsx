@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Analytics from "../components/Analytics";
+
+// عنوان و توضیح مشترک (عنوان کوتاه‌تر تا در گوگل بریده نشود)
+const SITE_TITLE = "خودکارسازی کارهای تکراری | داشبورد اکسل و وب‌اپلیکیشن | MyProWeb";
+const SITE_DESC =
+  "کارهای تکراری کسب‌وکار خود را خودکار کنید: تبدیل داده‌های اکسل به داشبورد مدیریتی، وب‌اپلیکیشن و سایت اختصاصی. مشاوره و محاسبه‌ی رایگان زمان قابل آزادسازی.";
+const OG_IMAGE =
+  "https://res.cloudinary.com/ljt42uzz/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1795451401/asil1.png";
+
 // تعریف متادیتا
 export const metadata: Metadata = {
   metadataBase: new URL("https://myproweb.ir"),
-title: "خودکارسازی کارهای تکراری | داشبورد اکسل و وب‌اپلیکیشن هوشمند | MyProWeb",
-description: "کارهای تکراری کسب‌وکار خود را خودکار کنید: تبدیل داده‌های اکسل به داشبورد مدیریتی، وب‌اپلیکیشن و سایت اختصاصی. مشاوره و محاسبه‌ی رایگان زمان قابل آزادسازی.",
+  title: SITE_TITLE,
+  description: SITE_DESC,
   keywords: [
     "هوشمندسازی کسب‌وکار",
     "طراحی نرم افزار هوشمند با اکسل",
@@ -25,14 +33,14 @@ description: "کارهای تکراری کسب‌وکار خود را خودکا
   ],
   // نکته: canonical و og:url عمومی عمداً اینجا نیست؛ هر صفحه مال خودش را در متادیتای خودش دارد.
   openGraph: {
-title: "خودکارسازی کارهای تکراری | داشبورد اکسل و وب‌اپلیکیشن هوشمند | MyProWeb",
-    description: "کارهای تکراری کسب‌وکار خود را خودکار کنید: تبدیل داده‌های اکسل به داشبورد مدیریتی، وب‌اپلیکیشن و سایت اختصاصی. مشاوره و محاسبه‌ی رایگان زمان قابل آزادسازی.",
+    title: SITE_TITLE,
+    description: SITE_DESC,
     type: "website",
     siteName: "MyProWeb",
     locale: "fa_IR",
     images: [
       {
-        url: "https://res.cloudinary.com/ljt42uzz/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1795451401/asil1.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "نمونه‌کار MyProWeb: سیستم مدیریت سفارش رستوران",
@@ -41,13 +49,12 @@ title: "خودکارسازی کارهای تکراری | داشبورد اکسل
   },
   twitter: {
     card: "summary_large_image",
-title: "خودکارسازی کارهای تکراری | داشبورد اکسل و وب‌اپلیکیشن هوشمند | MyProWeb",
-  description: "کارهای تکراری کسب‌وکار خود را خودکار کنید: تبدیل داده‌های اکسل به داشبورد مدیریتی، وب‌اپلیکیشن و سایت اختصاصی. مشاوره و محاسبه‌ی رایگان زمان قابل آزادسازی.",
-    images: [
-      "https://res.cloudinary.com/ljt42uzz/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1795451401/asil1.png",
-    ],
+    title: SITE_TITLE,
+    description: SITE_DESC,
+    images: [OG_IMAGE],
   },
 };
+
 // داده‌ی ساختاریافته‌ی کسب‌وکار (برای همه صفحات)
 const orgSchema = {
   "@context": "https://schema.org",
