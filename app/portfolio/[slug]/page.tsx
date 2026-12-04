@@ -7,7 +7,7 @@ import { videoPoster, videoOgImage, getVideoContentUrl } from "@/lib/media";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
