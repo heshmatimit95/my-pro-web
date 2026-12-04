@@ -401,7 +401,7 @@ export default function ContactHeader() {
 
     {/* کارت ۲: پروژه‌های داینامیک */}
     {projects.map((pro) => (
-      <motion.div key={pro.id} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-slate-50 rounded-3xl p-6 shadow-lg border border-slate-300 flex flex-col justify-between">
+      <motion.div key={pro.id} whileHover={{ scale: 1.05 }} className="bg-slate-50 rounded-3xl p-6 shadow-lg border border-slate-300 flex flex-col justify-between">
         <h3 className="text-xl font-bold text-blue-950 text-center">{pro.title}</h3>
         <div>
           <div className={`h-40 rounded-2xl mb-6 overflow-hidden ${!pro.video ? `bg-gradient-to-tr ${pro.color}` : ""}`}>
