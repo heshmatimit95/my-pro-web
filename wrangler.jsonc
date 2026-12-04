@@ -1,9 +1,21 @@
-{
-  // ...
+
+  {
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-pro-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-19",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "my-pro-web" }
+  ],
   "vars": {
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_B9Ny9LnK0TPs3fzVS82GpQ_axQGY9D2",
     "NEXT_PUBLIC_SUPABASE_URL": "https://dlcopwfbpeqntmocrguk.supabase.co",
     "NEXT_PUBLIC_YM_ID": "114761173"
   }
-  // ...
+  
 }
