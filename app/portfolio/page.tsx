@@ -236,9 +236,13 @@ export default function Portfolio() {
                 )}
               </div>
 
-              <h3 title={pro.title} className="text-base font-bold text-blue-950 truncate">
-                <Link href={`/portfolio/${pro.slug}`} className="hover:text-amber-600 transition-colors">{pro.title}</Link>
-              </h3>
+<h3 title={pro.title} className="text-base font-bold text-blue-950 truncate">
+  {pro.liveLink ? (
+    <a href={pro.liveLink} target="_blank" rel="noopener noreferrer" className="hover:text-amber-600 transition-colors">{pro.title}</a>
+  ) : (
+    <Link href={`/portfolio/${pro.slug}`} prefetch={false} className="hover:text-amber-600 transition-colors">{pro.title}</Link>
+  )}
+</h3>
               <p className="text-sm md:text-sm text-slate-600 mt-2 mb-6 line-clamp-2">{pro.desc}</p>
 
               {/* بخش دکمه‌ها */}
@@ -334,7 +338,7 @@ export default function Portfolio() {
       <section id="result" className="scroll-mt-20 py-34 bg-slate-50">
         <div className="max-w-6xl mx-auto px-8">
           <h2 className="text-3xl font-black text-center mb-12 text-blue-950">کارها در یک نگاه</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto bodre border-amber-500">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto border border-amber-500">
             <Counter from={0} to={projects.length} title="پروژه‌ی نمونه‌کار در این صفحه" showPercent={false} />
             <Counter from={0} to={projects.filter((p) => p.liveLink).length} title="دموی زنده‌ی قابل مشاهده" showPercent={false} />
           </div>
@@ -345,7 +349,7 @@ export default function Portfolio() {
       <TimeCalculatorModal open={isTimeModalOpen} onClose={() => setIsTimeModalOpen(false)} />
 
       {/* دکمه شناور رفتن به بالا و پایین */}
-      <div className="fixed bottom-8 right-8 z-50 flex flex-col gap-2" dir='right'>
+      <div className="fixed bottom-8 right-8 z-50 flex flex-col gap-2" dir='rtl'>
         <button
           onClick={() => {
             if (window.scrollY === 0) {
@@ -442,7 +446,7 @@ export default function Portfolio() {
                 {selectedProject.fullDetail}
               </p>
             </div>
-            <Link href={`/portfolio/${selectedProject.slug}`} className="mt-4 flex-shrink-0 text-center text-amber-600 font-bold hover:underline">
+           <Link href={`/portfolio/${selectedProject.slug}`} prefetch={false} className="mt-4 flex-shrink-0 text-center text-amber-600 font-bold hover:underline">
               صفحه‌ی کامل این نمونه‌کار
             </Link>
           </div>
