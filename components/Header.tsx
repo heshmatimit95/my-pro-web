@@ -2,7 +2,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-
+const OG_IMAGE =
+  "https://res.cloudinary.com/ljt42uzz/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1796417719/logo_6.png";
 // مودال استعلام قیمت فقط هنگام باز شدن بارگذاری می‌شود (صفحه اصلی سبک‌تر بالا می‌آید)
 const ProjectEstimator = dynamic(() => import('@/components/ProjectEstimator'), { ssr: false });
 

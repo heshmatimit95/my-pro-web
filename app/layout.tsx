@@ -7,7 +7,7 @@ const SITE_TITLE = "خودکارسازی کارهای تکراری | داشبو�
 const SITE_DESC =
   "کارهای تکراری کسب‌وکار خود را خودکار کنید: تبدیل داده‌های اکسل به داشبورد مدیریتی، وب‌اپلیکیشن و سایت اختصاصی. مشاوره و محاسبه‌ی رایگان زمان قابل آزادسازی.";
 const OG_IMAGE =
-  "https://res.cloudinary.com/ljt42uzz/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1795451401/asil1.png";
+  "https://res.cloudinary.com/ljt42uzz/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1796417719/logo_6.png";
 
 // تعریف متادیتا
 export const metadata: Metadata = {
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "نمونه‌کار MyProWeb: سیستم مدیریت سفارش رستوران",
+        alt: "لوگو و هویت بصری MyProWeb | هوشمندسازی کسب‌وکار و داشبورد اکسل",
       },
     ],
   },

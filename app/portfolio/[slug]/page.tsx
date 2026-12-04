@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { projects } from "../projectscontent";
 import { videoPoster, videoOgImage, getVideoContentUrl } from "@/lib/media";
 
+const DEFAULT_OG_IMAGE =
+  "https://res.cloudinary.com/ljt42uzz/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1796417719/logo_6.png";
+
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = true;
@@ -22,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `${p.desc}. ${firstParagraph}`.slice(0, 160);
   const title = `${p.title} | نمونه‌کار MyProWeb`;
   const url = `/portfolio/${p.slug}`;
-  const image = videoOgImage(p.video);
+  const image = videoOgImage(p.video) || DEFAULT_OG_IMAGE;
 
   return {
     title,
@@ -35,13 +38,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "MyProWeb",
       locale: "fa_IR",
       type: "website",
-      images: image ? [{ url: image, width: 1200, height: 630, alt: p.title }] : undefined,
+      images: [{ url: image, width: 1200, height: 630, alt: `${p.title} | MyProWeb` }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: image ? [image] : undefined,
+      images: [image],
     },
   };
 }
@@ -78,7 +81,7 @@ export default async function ProjectPage({ params }: Props) {
     name: p.title,
     description: p.desc,
     thumbnailUrl: [videoPoster(p.video)],
-   uploadDate: p.uploadDate ?? "2026-11-01",
+    uploadDate: p.uploadDate ?? "2026-11-01",
     contentUrl: getVideoContentUrl(p.video),
   };
 

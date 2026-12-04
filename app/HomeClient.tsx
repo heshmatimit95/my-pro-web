@@ -24,7 +24,8 @@ import { projects as allProjects } from "./portfolio/projectscontent";
 
 // لایت‌باکس سنگین است و فقط پس از آماده شدن صفحه بارگذاری می‌شود
 const Lightbox = dynamic(() => import("yet-another-react-lightbox"), { ssr: false });
-
+const OG_IMAGE =
+  "https://res.cloudinary.com/ljt42uzz/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1796417719/logo_6.png";
 // ---------- اعداد فارسی/عربی -> انگلیسی (برای فیلدهای عددی) ----------
 const toEn = (s: string) =>
   s

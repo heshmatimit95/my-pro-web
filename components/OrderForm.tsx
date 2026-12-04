@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
-
+const OG_IMAGE =
+  "https://res.cloudinary.com/ljt42uzz/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1796417719/logo_6.png";
 export default function OrderForm() {
   const [isOpen, setIsOpen] = useState(false);
   const [status, setStatus] = useState('');
