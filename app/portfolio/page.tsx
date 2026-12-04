@@ -254,6 +254,16 @@ export default function Portfolio() {
                   مشاهده جزئیات
                 </button>
 
+
+<Link
+  href={`/portfolio/${pro.slug}`}
+  prefetch={false}
+  className="text-center text-sm font-bold text-slate-500 hover:text-amber-600 transition-colors"
+>
+  صفحه‌ی کامل پروژه
+</Link>
+
+
                 {/* نمایش دکمه دمو فقط اگر liveLink در دیتای پروژه وجود داشته باشد */}
                 {pro.liveLink && (
                   <a 
