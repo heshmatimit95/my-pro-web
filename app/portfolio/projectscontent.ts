@@ -11,6 +11,7 @@ export type Project = {
   liveLink?: string;
   fullDetail: string;
   color: string;
+  uploadDate?: string; // مثل "2026-11-23"
 };
 
 export const projects: Project[] = [
@@ -21,6 +22,7 @@ export const projects: Project[] = [
     desc: "ثبت‌نام مسافران، مدیریت تورها و پیگیری امور مالی",
     video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795474610/lidera.mp4",
     liveLink: "https://lidera-demo.ir",
+    uploadDate: "2026-11-23",
     fullDetail: `پراکندگی اطلاعات تورها، پیگیری دستی ثبت‌نام‌ها و حساب‌وکتاب‌های زمان‌بر از چالش‌های رایج لیدرها و برگزارکنندگان تور است. لیدرا یک پلتفرم چندمستأجره است که فرآیندهای اجرای تور را در یک محیط گرد هم می‌آورد.
 
 قابلیت‌ها:
@@ -38,6 +40,7 @@ export const projects: Project[] = [
     desc: "معرفی و رزرو تورهای داخلی و خارجی",
     video: "https://res.cloudinary.com/ljt42uzz/video/upload/f_auto,q_auto/v1795292021/shaho3.mp4",
     liveLink: "https://shahotour.ir",
+    uploadDate: "2026-11-21",
     fullDetail: `در گردشگری، اطلاعات روشن و فرآیند رزرو ساده به تبدیل بازدیدکننده به مشتری کمک می‌کند. وب‌سایت وردپرسی شاهو یک وب‌سایت پویا برای معرفی و مدیریت پکیج‌های تور داخلی و خارجی است.
 
 قابلیت‌ها:

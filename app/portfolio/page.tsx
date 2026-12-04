@@ -83,7 +83,7 @@ const VideoSchemas = () => {
       "name": p.title,
       "description": p.desc,
       "thumbnailUrl": [getThumbnailUrl(p.video)],
-      "uploadDate": "2026-07-12T12:00:00+03:30",
+      "uploadDate": p.uploadDate ?? "2026-11-01",
       "contentUrl": getVideoContentUrl(p.video)
     }));
 
