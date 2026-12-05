@@ -6,7 +6,7 @@ const OG_IMAGE =
 export const metadata: Metadata = {
   title: "تماس با ما | هوشمندسازی مای پرو وب",
   description:
-    "راه‌های ارتباط با تیم فنی مای پرو وب: شماره پشتیبانی، ایمیل و تلگرام. پاسخگویی در روزهای کاری ۹ صبح تا ۶ عصر.",
+    "راه‌های ارتباط با تیم فنی مای پرو وب: اینستاگرام، ایمیل و تلگرام. پاسخگویی در روزهای کاری ۹ صبح تا ۶ عصر.",
   alternates: { canonical: "https://myproweb.ir/contact" },
 };
 
@@ -29,7 +29,7 @@ export default function ContactPage() {
         <div className="bg-white/5 border border-white/10 backdrop-blur-lg rounded-[2rem] p-8 md:p-12 shadow-2xl">
           <div className="grid md:grid-cols-2 gap-8">
             <div className="space-y-8">
-              <ContactItem label="شماره پشتیبانی" value="09191294068" />
+              <ContactItem label="اینستاگرام" value="myproweb.ir" />
               <ContactItem label="ایمیل" value="myproweb56@gmail.com" />
               <ContactItem label="تلگرام" value="myproweb56@" />
             </div>
