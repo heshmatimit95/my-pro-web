@@ -10,27 +10,12 @@ const OG_IMAGE =
   "https://res.cloudinary.com/ljt42uzz/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1796417719/logo_6.png";
 
 // تعریف متادیتا
+// (کلمات کلیدی meta keywords حذف شد: گوگل آن را نادیده می‌گیرد)
 export const metadata: Metadata = {
   metadataBase: new URL("https://myproweb.ir"),
   title: SITE_TITLE,
   description: SITE_DESC,
-  keywords: [
-    "هوشمندسازی کسب‌وکار",
-    "طراحی نرم افزار هوشمند با اکسل",
-    "اتوماسیون هوشمند فرآیندها",
-    "طراحی داشبورد مدیریتی",
-    "سیستم مدیریت سفارشات آنلاین",
-    "طراحی سایت وردپرس فروشگاهی",
-    "طراحی سایت فروشگاهی با وردپرس",
-    "طراحی وب سایت اختصاصی",
-    "وب اپلیکیشن",
-    "Business Automation",
-    "WordPress E-commerce Development",
-    "Custom Web Design",
-    "Intelligent Excel Solutions",
-    "MyProWeb",
-    "PWA"
-  ],
+  applicationName: "MyProWeb",
   // نکته: canonical و og:url عمومی عمداً اینجا نیست؛ هر صفحه مال خودش را در متادیتای خودش دارد.
   openGraph: {
     title: SITE_TITLE,
@@ -43,7 +28,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "لوگو و هویت بصری MyProWeb | هوشمندسازی کسب‌وکار و داشبورد اکسل",
+        alt: "MyProWeb | داشبورد اکسل و وب‌اپلیکیشن",
       },
     ],
   },
@@ -55,19 +40,35 @@ export const metadata: Metadata = {
   },
 };
 
-// داده‌ی ساختاریافته‌ی کسب‌وکار (برای همه صفحات)
+// داده‌ی ساختاریافته (برای همه صفحات): نام برند یکدست «MyProWeb / مای پرو وب»
 const orgSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "هوشمندسازی مای پرو وب",
-  alternateName: "MyProWeb",
-  url: "https://myproweb.ir",
-  description: "طراحی سایت اختصاصی، اتوماسیون کسب‌وکار و داشبوردهای مدیریتی اکسل",
-  areaServed: "IR",
-  email: "myproweb56@gmail.com",
-  sameAs: [
-    "https://www.linkedin.com/in/azam-heshmati-b6604b141",
-    "https://rubika.ir/@gloriiia",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://myproweb.ir/#website",
+      url: "https://myproweb.ir",
+      name: "MyProWeb",
+      alternateName: ["مای پرو وب", "MyProWeb.ir"],
+      inLanguage: "fa-IR",
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://myproweb.ir/#business",
+      name: "MyProWeb",
+      alternateName: "مای پرو وب",
+      url: "https://myproweb.ir",
+      description:
+        "خودکارسازی کارهای تکراری با داشبورد اکسل و وب‌اپلیکیشن سفارشی",
+      areaServed: "IR",
+      email: "myproweb56@gmail.com",
+      sameAs: [
+        "https://www.linkedin.com/in/azam-heshmati-b6604b141",
+        "https://rubika.ir/@gloriiia",
+        "https://t.me/myproweb56",
+        "https://instagram.com/myproweb.ir",
+      ],
+    },
   ],
 };
 
