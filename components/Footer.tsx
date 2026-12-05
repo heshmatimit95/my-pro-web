@@ -57,7 +57,7 @@ export default function Footer({
           <h3 className="text-xl font-black mb-6 border-b-2 border-amber-500 pb-2 inline-block">تماس با ما</h3>
           <div className="space-y-4 text-slate-300 text-sm text-right md:text-right">
                         <p>ایمیل: myproweb56@gmail.com</p>
-            <p>شماره تماس: ۰۹۱۹۱۲۹۴۰۶۸</p>
+          
 
 <p>برای دسترسی به شبکه‌های اجتماعی روی علامت مثبت کلیک کنید.</p>
       </div>
